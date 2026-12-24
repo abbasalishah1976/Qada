@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Qada tracker</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,6 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1218);--ink:light-dark(#14161b,#eef0f4);--mut:light-dark(#5d6470,#9aa1ad);--line:light-dark(#e3e6eb,#2a303b);--card:light-dark(#f5f6f8,#171b23);--acc:light-dark(#1d2bd8,#7f8cff);--accInk:light-dark(#ffffff,#0f1218);--red:#c4362b;--off:light-dark(#d5d9e0,#3a404c);
 --sF:linear-gradient(90deg,#4f63c4,#d9888c);--sD:linear-gradient(90deg,#1d66c9,#4aa0ea);--sA:linear-gradient(90deg,#b8760a,#dca236);--sM:linear-gradient(90deg,#c4471a,#e98048);--sI:linear-gradient(90deg,#171a52,#383d94)}
 *{box-sizing:border-box;min-width:0}
+html,body,button,input{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 main{max-width:560px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 h2{font-size:13px;font-weight:700;color:var(--mut);margin:18px 0 6px;letter-spacing:0}
@@ -100,7 +101,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .adj td:last-child{text-align:end}
 .step{display:inline-flex;align-items:center;gap:6px}
 .step button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:20px;font-weight:700}
-.step output{min-width:24px;text-align:center;font-weight:700}
+.step input{width:64px;height:40px;text-align:center;font-weight:700;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 4px;-moz-appearance:textfield}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 </style>
 <h2 id="elseH">Extra make-ups today (beyond the plan)</h2>
 <table class="adj"><tbody id="adj"></tbody></table>
@@ -159,6 +161,8 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin
   <textarea id="csvOut" readonly hidden></textarea>
 </details>
 <p class="mut" id="st">Saved on this phone.</p>
+<style>#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:92vw;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:9}</style>
+<div id="toast" role="status" hidden></div>
 
 </main>
 <script>
@@ -215,7 +219,7 @@ function template(ds){
   return TIMES.map(([k,name,t])=>{
     let sl;
     if(t==='fajr')sl=['fajr','fajr'];
-    else if(t==='isha')sl=ex?['isha','witr','isha','witr']:['isha','witr'];
+    else if(t==='isha')sl=ex?['isha','fajr','isha','witr']:['isha','fajr'];
     else sl=ex?[t,'fajr',t]:[t,'fajr'];
     return{k,name,t,slots:sl};
   });
@@ -251,10 +255,18 @@ function toggle(id,type){
   if(d.s[id])delete d.s[id];else d.s[id]=type;
   queue(mk(ds),S.months[mk(ds)]);render();
 }
+let toastT=0;
+function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{e.hidden=true},2600)}
+function leftNow(){const a=agg(null);let R=0;for(const t of T)if(t!=='witr')R+=Math.max(0,a.owed[t]-a.done[t]);return R}
 function setAda(t,v){
   const ds=vd(),d=day(ds,true);
-  if(d.a[t]===v)delete d.a[t];else d.a[t]=v;
+  const was=d.a[t];
+  if(was===v)delete d.a[t];else d.a[t]=v;
   queue(mk(ds),S.months[mk(ds)]);render();
+  const now=d.a[t],L=fmt(leftNow());
+  const W=fmt(Math.max(0,agg(null).owed.witr-agg(null).done.witr));
+  if(now==='m')toast(t==='witr'?'Witr missed: added 1 to Witr owed ('+W+' Witr left)':N[t]+' missed: added 1 to what you owe ('+L+' fard left)');
+  else if(was==='m')toast(t==='witr'?'Witr no longer missed ('+W+' Witr left)':N[t]+' no longer missed: removed 1 ('+L+' fard left)');
 }
 function adaCount(d){let p=0,m=0;for(const v of Object.values((d&&d.a)||{})){if(v==='p')p++;else if(v==='m')m++}return{p,m}}
 function adjust(kind,t,delta){
@@ -267,8 +279,8 @@ function adjust(kind,t,delta){
 const SKY={F:'var(--sF)',D:'var(--sD)',A:'var(--sA)',M:'var(--sM)',I:'var(--sI)'};
 function render(){
   const T0=today(),ds=vd(),isT=ds===T0,p=plan(ds),a=agg(null),d=day(ds,false);
-  let O=0,D=0,R=0;
-  for(const t of T){O+=a.owed[t];D+=Math.min(a.done[t],a.owed[t]);R+=Math.max(0,a.owed[t]-a.done[t])}
+  let O=0,D=0,R=0,RA=0;
+  for(const t of T){const l=Math.max(0,a.owed[t]-a.done[t]);RA+=l;if(t==='witr')continue;O+=a.owed[t];D+=Math.min(a.done[t],a.owed[t]);R+=l}
   const ex=isExtra(ds),w=weekIdx(ds);
   $('wk').textContent=(w>=0?'Week '+(w+1)+' \u00b7 ':'')+(ex?'Extra week':'Normal week');
   $('todayLbl').textContent=nice(ds)+(isT?' \u00b7 today':'');
@@ -279,15 +291,15 @@ function render(){
   let rk=0;p.forEach(tm=>tm.slots.forEach(s=>rk+=RK[s.type]));
   $('tdy').textContent=tdone+' / '+planned;
   $('left').textContent=fmt(R);
-  $('sumTxt').textContent='left \u00b7 '+tdone+' done '+(isT?'today':'that day')+' \u00b7 ~'+Math.round(rk*1.5)+' min plan';
+  $('sumTxt').textContent='fard left \u00b7 '+tdone+' done '+(isT?'today':'that day')+' \u00b7 ~'+Math.round(rk*1.5)+' min plan';
   $('pbar').style.width=(O?Math.min(100,D/O*100):0).toFixed(2)+'%';
   const avg=(template(T0).reduce((n,tm)=>n+tm.slots.length,0)+template(addDays(T0,7)).reduce((n,tm)=>n+tm.slots.length,0))/2;
-  let fin=R?'Finish on plan: '+niceY(addDays(T0,Math.ceil(R/avg))):'All make-ups complete';
+  let fin=RA?'Finish on plan: '+niceY(addDays(T0,Math.ceil(RA/avg))):'All make-ups complete';
   const since=diff(S.main.start,T0)+1;
-  if(since>=14&&R){
+  if(since>=14&&RA){
     const n=Math.min(28,since);let s=0;
     for(let i=0;i<n;i++){const dd=day(addDays(T0,-i),false);if(dd)s+=dayDone(dd)}
-    const r=s/n;if(r>0)fin+=' \u00b7 at your pace: '+niceY(addDays(T0,Math.ceil(R/r)));
+    const r=s/n;if(r>0)fin+=' \u00b7 at your pace: '+niceY(addDays(T0,Math.ceil(RA/r)));
   }
   $('fin').textContent=fin;
   const ac=adaCount(d);
@@ -306,7 +318,7 @@ function render(){
   $('elseH').textContent='Extra make-ups '+(isT?'today':'on '+nice(ds))+' (beyond the plan)';
   $('adj').innerHTML=T.map(t=>{
     const x=d?Number(d.x[t])||0:0;
-    return '<tr><td><b>'+N[t]+'</b></td><td><span class="step"><button type="button" data-k="x" data-t="'+t+'" data-d="-1" aria-label="One less extra '+N[t]+'">\u2212</button><output>'+x+'</output><button type="button" data-k="x" data-t="'+t+'" data-d="1" aria-label="One more extra '+N[t]+'">+</button></span></td></tr>';
+    return '<tr><td><b>'+N[t]+'</b></td><td><span class="step"><button type="button" data-k="x" data-t="'+t+'" data-d="-1" aria-label="One less extra '+N[t]+'">\u2212</button><input type="number" inputmode="numeric" min="0" step="1" value="'+x+'" data-xin="'+t+'" aria-label="Extra '+N[t]+' make-ups"><button type="button" data-k="x" data-t="'+t+'" data-d="1" aria-label="One more extra '+N[t]+'">+</button></span></td></tr>';
   }).join('');
   const rows=[];
   for(let i=0;i<14;i++){
@@ -351,6 +363,8 @@ $('csv').addEventListener('click',async()=>{
 });
 $('today').addEventListener('click',e=>{const a=e.target.closest('button[data-a]');if(a)return setAda(a.dataset.t,a.dataset.a);const b=e.target.closest('button[data-id]');if(b)toggle(b.dataset.id,b.dataset.t)});
 $('adj').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)adjust(b.dataset.k,b.dataset.t,Number(b.dataset.d))});
+$('adj').addEventListener('change',e=>{const i=e.target.closest('input[data-xin]');if(!i)return;const t=i.dataset.xin,ds=vd(),d=day(ds,true);const v=Math.max(0,Math.min(999,Math.round(Number(i.value)||0)));if(v)d.x[t]=v;else delete d.x[t];queue();render()});
+$('adj').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[data-xin]'))e.target.blur()});
 const go=ds=>{VD=ds&&ds<today()?ds:null;render();try{scrollTo({top:0,behavior:'smooth'})}catch(e){}};
 $('pick').addEventListener('change',()=>{const v=$('pick').value;if(/^\d{4}-\d{2}-\d{2}$/.test(v))go(v)});
 $('prev').addEventListener('click',()=>go(addDays(vd(),-1)));
