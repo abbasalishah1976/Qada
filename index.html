@@ -8,21 +8,21 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Qada">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6faf7">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1218);--ink:light-dark(#14161b,#eef0f4);--mut:light-dark(#5d6470,#9aa1ad);--line:light-dark(#e3e6eb,#2a303b);--card:light-dark(#f5f6f8,#171b23);--acc:light-dark(#1d2bd8,#7f8cff);--accInk:light-dark(#ffffff,#0f1218);--red:#c4362b;--off:light-dark(#d5d9e0,#3a404c);
---sF:linear-gradient(90deg,#4f63c4,#d9888c);--sD:linear-gradient(90deg,#1d66c9,#4aa0ea);--sA:linear-gradient(90deg,#b8760a,#dca236);--sM:linear-gradient(90deg,#c4471a,#e98048);--sI:linear-gradient(90deg,#171a52,#383d94)}
+:root{color-scheme:light;--bg:#f6faf7;--card:#edf3ef;--row:#ffffff;--hi:#eaf6ee;--line:#e1e9e4;--ink:#16211c;--mut:#62706a;--green:#2e9e5b;--red:#cf4a40;--chip:#eef2f0;--ring:#b9c7c0}
 *{box-sizing:border-box;min-width:0}
 html,body,button,input{touch-action:manipulation}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-main{max-width:560px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
-h2{font-size:13px;font-weight:700;color:var(--mut);margin:18px 0 6px;letter-spacing:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 Manrope,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:520px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .mut{color:var(--mut);font-size:13px}
+h4{font-size:12px;color:var(--mut);margin:16px 0 6px;font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -31,110 +31,111 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 
 <style>
 .top{display:flex;align-items:center;gap:8px}
-.nav{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:24px;font-weight:700;line-height:1;flex:none}
+.nav{width:40px;height:40px;border-radius:11px;background:#fff;border:1px solid var(--line);font-size:24px;font-weight:700;line-height:1;color:var(--mut);flex:none}
 .nav:disabled{opacity:.35}
 .d{flex:1;position:relative;padding:2px 0}
-.d b{font-size:16px;display:flex;align-items:center;gap:6px}
-.d b svg{flex:none;opacity:.7}
-.d span{font-size:13px;color:var(--mut)}
+.d b{display:flex;align-items:center;gap:6px;font-size:16px}
+.d b svg{flex:none;opacity:.6}
+.d>span{font-size:13px;color:var(--mut)}
 .d input{position:absolute;inset:0;width:100%;height:100%;opacity:0;color:transparent;background:transparent;font-size:16px;border:0;-webkit-appearance:none;appearance:none;cursor:pointer}
-.badge{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
 .past[hidden]{display:none}
-.past{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--acc);color:var(--accInk);border-radius:10px;padding:6px 6px 6px 12px;margin-top:8px;font-size:14px;font-weight:600}
-.past button{min-height:36px;border:0;border-radius:8px;padding:4px 10px;font-weight:700;background:var(--accInk);color:var(--acc)}
-.sum{display:flex;align-items:baseline;gap:8px;margin:10px 0 4px;flex-wrap:wrap}
+.past{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--green);color:#fff;border-radius:11px;padding:6px 6px 6px 12px;margin-top:8px;font-size:14px;font-weight:700}
+.past button{min-height:36px;border:0;border-radius:8px;padding:4px 10px;font-weight:800;background:#fff;color:var(--green)}
+.sum{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
 .sum b{font-size:30px;font-weight:800;line-height:1}
-.sum span{font-size:13px;color:var(--mut)}
-.bar{height:6px;border-radius:9px;background:var(--card);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--acc)}
+.sum b small{font-size:14px;color:var(--mut);font-weight:700;margin-left:4px}
+.sum>span{font-size:13px;color:var(--mut)}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
 .meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:5px 0 12px}
 </style>
 <header class="top">
   <button class="nav" id="prev" type="button" aria-label="Previous day">&#8249;</button>
   <div class="d">
-    <b><span id="todayLbl" style="font-size:16px;color:var(--ink)">Today</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></b>
+    <b><span id="todayLbl">Today</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></b>
     <span id="wk">Week 1 · Normal week</span>
     <input type="date" id="pick" aria-label="Pick a date">
   </div>
-  <span class="badge" id="tdy">0 / 10</span>
   <button class="nav" id="next" type="button" aria-label="Next day">&#8250;</button>
 </header>
 <div class="past" id="pastBar" hidden><span id="pastTxt"></span><button type="button" id="backToday">Back to today</button></div>
-<div class="sum"><b id="left">0</b><span id="sumTxt">left</span></div>
+<div class="sum"><b><span id="left">0</span><small>fard left</small></b><span id="sumTxt"></span></div>
 <div class="bar"><i id="pbar" style="width:0%"></i></div>
-<div class="meta"><span id="fin">Finish on plan: —</span><span id="tada">Prayed today: 0/6</span></div>
+<div class="meta"><span id="fin">Finish on plan: —</span><span id="witrLeft"></span></div>
 
 <style>
-.blk{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
-.hd{display:flex;align-items:center;gap:8px;padding:6px 10px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
-.hd h3{margin:0;font-size:15px;flex:1}
-.hd small{font-size:13px;font-weight:700}
-.r{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;min-height:44px;border-top:1px solid var(--line)}
-.blk .r:first-of-type{border-top:0}
-.r .l{font-size:14px}
-.r .l em{font-style:normal;color:var(--mut);font-size:13px}
-.r.own .l{font-weight:700}
-.tg{display:flex;gap:6px;align-items:center}
-.tl{font-size:13px;color:var(--mut);font-weight:600}
-.sw{width:48px;height:30px;border-radius:99px;background:var(--off);position:relative;flex:none;border:0;padding:0;transition:background .15s}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .15s}
-.sw[aria-checked=true]{background:var(--acc)}
-.sw[aria-checked=true]::after{left:21px}
-.sw.m[aria-checked=true]{background:var(--red)}
-.none{padding:10px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+.list{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--row);box-shadow:0 1px 3px rgba(20,60,40,.06)}
+.r{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 12px;min-height:62px;border-top:1px solid var(--line)}
+.r:first-child{border-top:0}
+.r.hi{background:var(--hi);box-shadow:inset 3px 0 0 var(--green)}
+.c{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--ring);background:#fff;flex:none;display:grid;place-items:center;font-weight:900;font-size:16px;color:#fff;padding:0}
+.c.p{background:var(--green);border-color:var(--green)}
+.c.x{background:var(--red);border-color:var(--red)}
+.n{width:86px;flex:none;font-size:18px;font-weight:700;line-height:1.15}
+.n small{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-top:2px}
+.badge{display:inline-block;font-size:11px;font-weight:800;background:var(--green);color:#fff;border-radius:6px;padding:1px 6px;margin-right:4px}
+.q{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.pl{height:34px;min-width:58px;padding:0 9px;border-radius:10px;border:0;background:var(--chip);color:var(--mut);font-size:13px;font-weight:700;white-space:nowrap}
+.pl.on{background:var(--green);color:#fff}
+.q .note{font-size:12px;color:var(--mut);align-self:center;text-align:end}
+.mx{width:38px;height:38px;border-radius:11px;border:0;background:var(--chip);color:var(--mut);font-size:16px;font-weight:800;flex:none;padding:0}
+.mx.on{background:var(--red);color:#fff}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--mut);margin:8px 2px 0;flex-wrap:wrap}
+.legend b{color:var(--ink)}
 </style>
-<div id="today"></div>
+<div class="list" id="today"></div>
+<div class="legend"><span><b>&#9675;</b> tap = prayed</span><span><b>&#10005;</b> tap = missed</span><span><b>Pills</b> tap = make-up done</span></div>
 
 <style>
+.ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ex>div{display:flex;align-items:center;justify-content:space-between;gap:4px;background:var(--card);border-radius:12px;padding:5px 6px 5px 10px;font-size:14px;font-weight:700}
+.step{display:inline-flex;align-items:center;gap:4px}
+.step button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:18px;font-weight:800;padding:0}
+.step input{width:44px;height:34px;text-align:center;font-weight:800;font-size:16px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:0 2px;-moz-appearance:textfield}
+.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+</style>
+<h4 id="elseH">Extra make-ups today</h4>
+<div class="ex" id="adj"></div>
+
+<style>
+.more{display:flex;gap:6px;margin-top:12px}
+.more button{flex:1;min-height:44px;background:#fff;border:1px solid var(--line);border-radius:11px;font-size:13px;font-weight:700}
+.more button[aria-expanded=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.panel{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.panel[hidden]{display:none}
 .rem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .rem div{background:var(--card);border-radius:10px;padding:6px 8px;font-size:13px}
 .rem b{display:block;font-size:15px}
 .rem i{display:block;height:4px;border-radius:4px;background:var(--line);margin-top:4px;overflow:hidden}
-.rem i s{display:block;height:100%;background:var(--acc);text-decoration:none}
-</style>
-<h2>Left for each prayer</h2>
-<div class="rem" id="rem"></div>
-
-<style>
-.adj{width:100%;border-collapse:collapse}
-.adj td{padding:3px 0;border-top:1px solid var(--line)}
-.adj td:last-child{text-align:end}
-.step{display:inline-flex;align-items:center;gap:6px}
-.step button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:20px;font-weight:700}
-.step input{width:64px;height:40px;text-align:center;font-weight:700;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 4px;-moz-appearance:textfield}
-.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-</style>
-<h2 id="elseH">Extra make-ups today (beyond the plan)</h2>
-<table class="adj"><tbody id="adj"></tbody></table>
-
-<style>
-details{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:2px 12px}
-summary{font-weight:700;font-size:15px;padding:10px 0;cursor:pointer}
-.hist{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:8px}
-.hist th{font-size:13px;color:var(--mut);font-weight:600;text-align:start;padding:4px 6px 4px 0}
-.hist td{padding:8px 6px 8px 0;border-top:1px solid var(--line)}
-.hist td.ok{color:var(--acc);font-weight:700}
+.rem i s{display:block;height:100%;background:var(--green);text-decoration:none}
+.hist{width:100%;border-collapse:collapse;font-size:14px}
+.hist th{font-size:12px;color:var(--mut);font-weight:700;text-align:start;padding:4px 6px 4px 0}
+.hist td{padding:9px 6px 9px 0;border-top:1px solid var(--line)}
+.hist td.ok{color:var(--green);font-weight:800}
 .hist tr.go{cursor:pointer}
-.hist tr.sel td{font-weight:700}
+.hist tr.sel td{font-weight:800}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 12px}
 label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
-.grid input,.grid select{font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:44px;width:100%}
-.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--acc);color:var(--accInk);font-weight:700}
-.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.row2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px}
+.grid input,.grid select{font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px;width:100%}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--green);color:#fff;font-weight:800}
+.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px}
 #st{margin-top:14px}
+#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:92vw;background:var(--ink);color:#fff;padding:10px 14px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:9}
+#toast[hidden]{display:none}
 </style>
-<details id="histBox">
-  <summary>History (last 14 days)</summary>
-  <p class="mut" style="margin:0 0 6px">Tap a day to open it.</p>
-  <table class="hist">
-    <thead><tr><th>Day</th><th>Prayed</th><th>Make-ups</th><th>Plan</th></tr></thead>
-    <tbody id="hist"></tbody>
-  </table>
-</details>
-<details id="set">
-  <summary>Settings &amp; backup</summary>
+<div class="more">
+  <button type="button" data-p="pRem" aria-expanded="false">Left per prayer</button>
+  <button type="button" data-p="pHist" aria-expanded="false">History</button>
+  <button type="button" data-p="pSet" aria-expanded="false">Settings</button>
+</div>
+<section class="panel" id="pRem" hidden><div class="rem" id="rem"></div></section>
+<section class="panel" id="pHist" hidden>
+  <p class="mut" style="margin:0 0 6px">Last 14 days. Tap a day to open it.</p>
+  <table class="hist"><thead><tr><th>Day</th><th>Prayed</th><th>Make-ups</th><th>Plan</th></tr></thead><tbody id="hist"></tbody></table>
+</section>
+<section class="panel" id="pSet" hidden>
   <p class="mut" style="margin:0">Total owed for each prayer, from your own estimate.</p>
   <div class="grid">
     <label>Fajr<input id="o-fajr" type="number" inputmode="numeric" min="0"></label>
@@ -159,9 +160,8 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin
   <p class="mut" id="bkMsg"></p>
   <button class="btn g" id="csv" type="button">Copy log as CSV</button>
   <textarea id="csvOut" readonly hidden></textarea>
-</details>
+</section>
 <p class="mut" id="st">Saved on this phone.</p>
-<style>#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:92vw;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:9}</style>
 <div id="toast" role="status" hidden></div>
 
 </main>
@@ -276,7 +276,6 @@ function adjust(kind,t,delta){
   queue(mk(ds),S.months[mk(ds)]);render();
 }
 
-const SKY={F:'var(--sF)',D:'var(--sD)',A:'var(--sA)',M:'var(--sM)',I:'var(--sI)'};
 function render(){
   const T0=today(),ds=vd(),isT=ds===T0,p=plan(ds),a=agg(null),d=day(ds,false);
   let O=0,D=0,R=0,RA=0;
@@ -287,12 +286,11 @@ function render(){
   $('pick').max=T0;$('pick').value=ds;
   $('next').disabled=isT;
   $('pastBar').hidden=isT;$('pastTxt').textContent='Editing '+nice(ds);
-  const planned=p.reduce((n,tm)=>n+tm.slots.length,0),tdone=d?dayDone(d):0;
-  let rk=0;p.forEach(tm=>tm.slots.forEach(s=>rk+=RK[s.type]));
-  $('tdy').textContent=tdone+' / '+planned;
+  const planned=p.reduce((n,tm)=>n+tm.slots.length,0),tdone=d?dayDone(d):0,ac=adaCount(d);
   $('left').textContent=fmt(R);
-  $('sumTxt').textContent='fard left \u00b7 '+tdone+' done '+(isT?'today':'that day')+' \u00b7 ~'+Math.round(rk*1.5)+' min plan';
+  $('sumTxt').textContent=tdone+'/'+planned+' make-ups \u00b7 '+ac.p+'/6 prayed'+(ac.m?' \u00b7 '+ac.m+' missed':'');
   $('pbar').style.width=(O?Math.min(100,D/O*100):0).toFixed(2)+'%';
+  $('witrLeft').textContent='Witr left '+fmt(Math.max(0,a.owed.witr-a.done.witr));
   const avg=(template(T0).reduce((n,tm)=>n+tm.slots.length,0)+template(addDays(T0,7)).reduce((n,tm)=>n+tm.slots.length,0))/2;
   let fin=RA?'Finish on plan: '+niceY(addDays(T0,Math.ceil(RA/avg))):'All make-ups complete';
   const since=diff(S.main.start,T0)+1;
@@ -302,31 +300,39 @@ function render(){
     const r=s/n;if(r>0)fin+=' \u00b7 at your pace: '+niceY(addDays(T0,Math.ceil(RA/r)));
   }
   $('fin').textContent=fin;
-  const ac=adaCount(d);
-  $('tada').textContent='Prayed '+(isT?'today':'that day')+': '+ac.p+'/6'+(ac.m?' \u00b7 '+ac.m+' missed':'');
-  const own=(t)=>{const v=d&&d.a[t];return '<div class="r own"><span class="l">'+N[t]+(t==='witr'?'':' fard')+'</span><span class="tg"><span class="tl">Prayed</span><button type="button" class="sw" role="switch" data-a="p" data-t="'+t+'" aria-checked="'+(v==='p')+'" aria-label="'+N[t]+' prayed"></button><span class="tl">Missed</span><button type="button" class="sw m" role="switch" data-a="m" data-t="'+t+'" aria-checked="'+(v==='m')+'" aria-label="'+N[t]+' missed"></button></span></div>'};
-  $('today').innerHTML=p.map(tm=>{
-    const dn=tm.slots.filter(s=>s.done).length;
-    const owns=(tm.t==='isha'?['isha','witr']:[tm.t]).map(own).join('');
-    const rows=tm.slots.length?tm.slots.map(s=>'<div class="r"><span class="l">'+N[s.type]+' qada <em>'+RK[s.type]+' rak\u2019ahs</em></span><button type="button" class="sw" role="switch" data-id="'+s.id+'" data-t="'+s.type+'" aria-checked="'+s.done+'" aria-label="'+N[s.type]+' qada"></button></div>').join(''):'<div class="none">No make-ups planned here.</div>';
-    return '<section class="blk"><div class="hd" style="background:'+SKY[tm.k]+'"><h3>'+tm.name+'</h3><small>'+dn+'/'+tm.slots.length+' make-ups</small></div>'+owns+rows+'</section>';
+  const SH={fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Magh.',isha:'Isha',witr:'Witr'};
+  const rowsSpec=p.map(tm=>({t:tm.t,name:tm.name,slots:tm.slots}));
+  rowsSpec.push({t:'witr',name:'Witr',slots:null});
+  let next=null;
+  if(isT)for(const r of rowsSpec){if(!(d&&d.a[r.t])){next=r.t;break}}
+  $('today').innerHTML=rowsSpec.map(r=>{
+    const v=d&&d.a[r.t];
+    const circle='<button type="button" class="c'+(v==='p'?' p':v==='m'?' x':'')+'" data-a="p" data-t="'+r.t+'" aria-label="'+r.name+' prayed" aria-pressed="'+(v==='p')+'">'+(v==='p'?'\u2713':v==='m'?'\u2715':'')+'</button>';
+    const miss='<button type="button" class="mx'+(v==='m'?' on':'')+'" data-a="m" data-t="'+r.t+'" aria-label="'+r.name+' missed" aria-pressed="'+(v==='m')+'">\u2715</button>';
+    let sub,mid;
+    if(r.slots){
+      const dn=r.slots.filter(s=>s.done).length;
+      sub=dn+'/'+r.slots.length+(next===r.t?'':' make-ups');
+      mid=r.slots.length?r.slots.map(s=>'<button type="button" class="pl'+(s.done?' on':'')+'" data-id="'+s.id+'" data-t="'+s.type+'" aria-pressed="'+s.done+'" aria-label="'+N[s.type]+' make-up">'+(s.done?'\u2713 ':'')+SH[s.type]+'</button>').join(''):'<span class="note">none planned</span>';
+    }else{sub=next===r.t?'':'today\u2019s Witr';mid='<span class="note">make-ups shown after Isha in extra weeks</span>'}
+    return '<div class="r'+(next===r.t?' hi':'')+'">'+circle+'<span class="n">'+r.name+'<small>'+(next===r.t?'<span class="badge">Next</span>':'')+sub+'</small></span><span class="q">'+mid+'</span>'+miss+'</div>';
   }).join('');
   $('rem').innerHTML=T.map(t=>{
     const o=a.owed[t],dn=Math.min(a.done[t],o),left=Math.max(0,o-a.done[t]);
     return '<div>'+N[t]+'<b>'+fmt(left)+'</b><i><s style="width:'+(o?(dn/o*100).toFixed(2):0)+'%"></s></i></div>';
   }).join('');
-  $('elseH').textContent='Extra make-ups '+(isT?'today':'on '+nice(ds))+' (beyond the plan)';
+  $('elseH').textContent='Extra make-ups '+(isT?'today':'on '+nice(ds));
   $('adj').innerHTML=T.map(t=>{
     const x=d?Number(d.x[t])||0:0;
-    return '<tr><td><b>'+N[t]+'</b></td><td><span class="step"><button type="button" data-k="x" data-t="'+t+'" data-d="-1" aria-label="One less extra '+N[t]+'">\u2212</button><input type="number" inputmode="numeric" min="0" step="1" value="'+x+'" data-xin="'+t+'" aria-label="Extra '+N[t]+' make-ups"><button type="button" data-k="x" data-t="'+t+'" data-d="1" aria-label="One more extra '+N[t]+'">+</button></span></td></tr>';
+    return '<div>'+N[t]+'<span class="step"><button type="button" data-k="x" data-t="'+t+'" data-d="-1" aria-label="One less extra '+N[t]+'">\u2212</button><input type="number" inputmode="numeric" min="0" step="1" value="'+x+'" data-xin="'+t+'" aria-label="Extra '+N[t]+' make-ups"><button type="button" data-k="x" data-t="'+t+'" data-d="1" aria-label="One more extra '+N[t]+'">+</button></span></div>';
   }).join('');
-  const rows=[];
+  const hr=[];
   for(let i=0;i<14;i++){
     const h=addDays(T0,-i);if(diff(S.main.start,h)<0&&!day(h,false))break;
     const dd=day(h,false),dn=dd?dayDone(dd):0,pl=template(h).reduce((n,tm)=>n+tm.slots.length,0),hc=adaCount(dd);
-    rows.push('<tr class="go'+(h===ds?' sel':'')+'" data-day="'+h+'"><td>'+nice(h)+(isExtra(h)?' \u00b7 extra':'')+'</td><td>'+(hc.p+hc.m?hc.p+'/6':'\u2014')+'</td><td class="'+(dn>=pl?'ok':'')+'">'+dn+'</td><td>'+pl+'</td></tr>');
+    hr.push('<tr class="go'+(h===ds?' sel':'')+'" data-day="'+h+'"><td>'+nice(h)+(isExtra(h)?' \u00b7 extra':'')+'</td><td>'+(hc.p+hc.m?hc.p+'/6':'\u2014')+'</td><td class="'+(dn>=pl?'ok':'')+'">'+dn+'</td><td>'+pl+'</td></tr>');
   }
-  $('hist').innerHTML=rows.join('')||'<tr><td colspan="4" class="mut">No days yet.</td></tr>';
+  $('hist').innerHTML=hr.join('')||'<tr><td colspan="4" class="mut">No days yet.</td></tr>';
 }
 
 function fillSettings(){
@@ -362,6 +368,7 @@ $('csv').addEventListener('click',async()=>{
   setTimeout(()=>{$('csv').textContent='Copy log as CSV'},2500);
 });
 $('today').addEventListener('click',e=>{const a=e.target.closest('button[data-a]');if(a)return setAda(a.dataset.t,a.dataset.a);const b=e.target.closest('button[data-id]');if(b)toggle(b.dataset.id,b.dataset.t)});
+document.querySelector('.more').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const open=b.getAttribute('aria-expanded')!=='true';document.querySelectorAll('.more button').forEach(x=>{x.setAttribute('aria-expanded','false');$(x.dataset.p).hidden=true});if(open){b.setAttribute('aria-expanded','true');$(b.dataset.p).hidden=false;$(b.dataset.p).scrollIntoView({behavior:'smooth',block:'nearest'})}});
 $('adj').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)adjust(b.dataset.k,b.dataset.t,Number(b.dataset.d))});
 $('adj').addEventListener('change',e=>{const i=e.target.closest('input[data-xin]');if(!i)return;const t=i.dataset.xin,ds=vd(),d=day(ds,true);const v=Math.max(0,Math.min(999,Math.round(Number(i.value)||0)));if(v)d.x[t]=v;else delete d.x[t];queue();render()});
 $('adj').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[data-xin]'))e.target.blur()});
@@ -370,7 +377,7 @@ $('pick').addEventListener('change',()=>{const v=$('pick').value;if(/^\d{4}-\d{2
 $('prev').addEventListener('click',()=>go(addDays(vd(),-1)));
 $('next').addEventListener('click',()=>go(addDays(vd(),1)));
 $('backToday').addEventListener('click',()=>go(null));
-$('hist').addEventListener('click',e=>{const tr=e.target.closest('tr[data-day]');if(tr){$('histBox').open=false;go(tr.dataset.day)}});
+$('hist').addEventListener('click',e=>{const tr=e.target.closest('tr[data-day]');if(tr)go(tr.dataset.day)});
 let lastDay=today();
 const tick=()=>{if(today()!==lastDay){lastDay=today();render()}};
 setInterval(tick,60000);
