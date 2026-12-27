@@ -71,8 +71,8 @@ h4{font-size:12px;color:var(--mut);margin:16px 0 6px;font-weight:700}
 .c{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--ring);background:#fff;flex:none;display:grid;place-items:center;font-weight:900;font-size:16px;color:#fff;padding:0}
 .c.p{background:var(--green);border-color:var(--green)}
 .c.x{background:var(--red);border-color:var(--red)}
-.n{width:86px;flex:none;font-size:18px;font-weight:700;line-height:1.15}
-.n small{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-top:2px}
+.n{width:104px;flex:none;font-size:18px;font-weight:700;line-height:1.15}
+.n small{display:block;font-size:11.5px;letter-spacing:-.1px;color:var(--mut);font-weight:600;margin-top:2px}
 .badge{display:inline-block;font-size:11px;font-weight:800;background:var(--green);color:#fff;border-radius:6px;padding:1px 6px;margin-right:4px}
 .q{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
 .pl{height:34px;min-width:58px;padding:0 9px;border-radius:10px;border:0;background:var(--chip);color:var(--mut);font-size:13px;font-weight:700;white-space:nowrap}
@@ -80,6 +80,11 @@ h4{font-size:12px;color:var(--mut);margin:16px 0 6px;font-weight:700}
 .q .note{font-size:12px;color:var(--mut);align-self:center;text-align:end}
 .mx{width:38px;height:38px;border-radius:11px;border:0;background:var(--chip);color:var(--mut);font-size:16px;font-weight:800;flex:none;padding:0}
 .mx.on{background:var(--red);color:#fff}
+.r.off{background:#fafcfb}
+.r.off .c,.r.off .pl,.r.off .mx,.r.off .note{opacity:.35}
+.r.off .n{color:var(--mut)}
+button:disabled{cursor:default}
+.n small{white-space:nowrap}
 .legend{display:flex;gap:12px;font-size:12px;color:var(--mut);margin:8px 2px 0;flex-wrap:wrap}
 .legend b{color:var(--ink)}
 </style>
@@ -147,7 +152,14 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin
     <label>Plan start date<input id="s-start" type="date"></label>
     <label>New day starts at<input id="s-roll" type="time"></label>
     <label>This week is<select id="s-week"><option value="n">Normal week</option><option value="x">Extra week</option></select></label>
+    <label>Prayer time method<select id="s-method"><option value="dubai">UAE / Dubai (18.2&deg;)</option><option value="uq">Umm al-Qura</option><option value="karachi">Karachi (18&deg;)</option><option value="mwl">Muslim World League</option></select></label>
+    <label>Asr time<select id="s-asr"><option value="hanafi">Hanafi (later)</option><option value="std">Standard (Shafi'i)</option></select></label>
   </div>
+  <p class="mut" style="margin:0 0 4px"><b>Location</b> (sets prayer times; prayers not yet due today are greyed out)</p>
+  <p class="mut" id="locNow" style="margin:0"></p>
+  <p class="mut" id="ptNow" style="margin:4px 0 8px"></p>
+  <div class="row2"><button class="btn g" id="locBtn" type="button">Detect my location</button></div>
+  <p class="mut" id="locMsg"></p>
   <button class="btn" id="save" type="button">Save settings</button>
   <p class="mut" id="saveMsg"></p>
   <p class="mut" style="margin-bottom:4px"><b>Backup.</b> Your log is saved only on this phone. Export now and then and save it to iCloud Drive. Import restores it, for example on a new phone.</p>
@@ -276,6 +288,55 @@ function adjust(kind,t,delta){
   queue(mk(ds),S.months[mk(ds)]);render();
 }
 
+// ---- prayer times (standard astronomical formulas) ----
+const METHODS={
+  dubai:{n:'UAE / Dubai (18.2\u00b0)',f:18.2,i:18.2,adj:{sunrise:-3,dhuhr:3,asr:3,maghrib:3}},
+  uq:{n:'Umm al-Qura (Isha 90 min after Maghrib)',f:18.5,im:90,adj:{}},
+  karachi:{n:'Karachi (18\u00b0 / 18\u00b0)',f:18,i:18,adj:{dhuhr:1}},
+  mwl:{n:'Muslim World League (18\u00b0 / 17\u00b0)',f:18,i:17,adj:{dhuhr:1}}
+};
+const DUBAI={lat:25.2048,lng:55.2708};
+const PT=(()=>{
+  const r=Math.PI/180,sn=x=>Math.sin(x*r),cs=x=>Math.cos(x*r),tn=x=>Math.tan(x*r),as=x=>Math.asin(x)/r,ac=x=>Math.acos(Math.max(-1,Math.min(1,x)))/r,at2=(y,x)=>Math.atan2(y,x)/r,acot=x=>Math.atan(1/x)/r;
+  const fix=(a,b)=>{a=a-b*Math.floor(a/b);return a<0?a+b:a};
+  const jd=(y,m,d)=>{if(m<=2){y-=1;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5};
+  const sun=j=>{const D=j-2451545,g=fix(357.529+.98560028*D,360),q=fix(280.459+.98564736*D,360),L=fix(q+1.915*sn(g)+.02*sn(2*g),360),e=23.439-3.6e-7*D,RA=at2(cs(e)*sn(L),cs(L))/15;return{dec:as(sn(e)*sn(L)),eqt:q/15-fix(RA,24)}};
+  return function(ds,lat,lng,m,asrF){
+    const[y,mo,d]=ds.split('-').map(Number),J=jd(y,mo,d)-lng/360,tz=-new Date(y,mo-1,d,12).getTimezoneOffset()/60;
+    const mid=t=>fix(12-sun(J+t/24).eqt,24);
+    const T=(ang,t,ccw)=>{const s=sun(J+t/24),v=ac((-sn(ang)-sn(s.dec)*sn(lat))/(cs(s.dec)*cs(lat)))/15;return mid(t)+(ccw?-v:v)};
+    const A=(f,t)=>{const s=sun(J+t/24);return T(-acot(f+tn(Math.abs(lat-s.dec))),t,false)};
+    let t={fajr:5,sunrise:6,dhuhr:12,asr:13,maghrib:18,isha:18};
+    for(let k=0;k<2;k++)t={fajr:T(m.f,t.fajr,true),sunrise:T(.833,t.sunrise,true),dhuhr:mid(t.dhuhr),asr:A(asrF,t.asr),maghrib:T(.833,t.maghrib,false),isha:m.im?0:T(m.i,t.isha,false)};
+    const out={};
+    for(const k in t){if(k==='isha'&&m.im)continue;out[k]=Math.round((t[k]+tz-lng/15)*60)+(m.adj[k]||0)}
+    if(m.im)out.isha=out.maghrib+m.im;
+    return out; // minutes from local midnight
+  };
+})();
+function loc(){const l=S.main.loc;return l&&isFinite(l.lat)&&isFinite(l.lng)?l:DUBAI}
+function timesFor(ds){const l=loc();return PT(ds,l.lat,l.lng,METHODS[S.main.method]||METHODS.dubai,S.main.asr==='std'?1:2)}
+const hm=m=>{m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mi=m%60,ap=h<12?'am':'pm';h=h%12||12;return h+':'+String(mi).padStart(2,'0')+' '+ap};
+function nowMinFor(ds){const n=new Date();if(ymd(n)!==ds)return ymd(n)>ds?1e9:-1;return n.getHours()*60+n.getMinutes()}
+function detectLoc(manual){
+  if(!navigator.geolocation){if(manual)$('locMsg').textContent='Location isn\u2019t available on this device. Using Dubai.';return}
+  if(manual)$('locMsg').textContent='Finding your location\u2026';
+  navigator.geolocation.getCurrentPosition(p=>{
+    S.main.loc={lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4),at:today()};
+    S.main.locErr=0;queue();render();locInfo();
+    if(manual)$('locMsg').textContent='Location updated.';
+  },e=>{
+    S.main.locErr=1;queue();locInfo();
+    $('locMsg').textContent=e&&e.code===1?'Location not allowed, so Dubai times are used. To allow it: iPhone Settings \u2192 Privacy & Security \u2192 Location Services \u2192 Safari Websites \u2192 While Using.':'Couldn\u2019t get your location just now. Using the last one saved.';
+  },{enableHighAccuracy:false,timeout:15000,maximumAge:6*3600e3});
+}
+function locInfo(){
+  const l=S.main.loc;
+  $('locNow').textContent=l?('Detected: '+Math.abs(l.lat).toFixed(2)+'\u00b0'+(l.lat>=0?'N':'S')+', '+Math.abs(l.lng).toFixed(2)+'\u00b0'+(l.lng>=0?'E':'W')+' (updated '+(l.at===today()?'today':nice(l.at))+')'):'Not detected yet: using Dubai.';
+  const t=timesFor(today());
+  $('ptNow').textContent='Today: Fajr '+hm(t.fajr)+' \u00b7 Sunrise '+hm(t.sunrise)+' \u00b7 Dhuhr '+hm(t.dhuhr)+' \u00b7 Asr '+hm(t.asr)+' \u00b7 Maghrib '+hm(t.maghrib)+' \u00b7 Isha '+hm(t.isha);
+}
+
 function render(){
   const T0=today(),ds=vd(),isT=ds===T0,p=plan(ds),a=agg(null),d=day(ds,false);
   let O=0,D=0,R=0,RA=0;
@@ -303,19 +364,22 @@ function render(){
   const SH={fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Magh.',isha:'Isha',witr:'Witr'};
   const rowsSpec=p.map(tm=>({t:tm.t,name:tm.name,slots:tm.slots}));
   rowsSpec.push({t:'witr',name:'Witr',slots:null});
+  const PTd=timesFor(ds),nowM=isT?nowMinFor(ds):1e9,startOf=t=>t==='witr'?PTd.isha:PTd[t];
   let next=null;
-  if(isT)for(const r of rowsSpec){if(!(d&&d.a[r.t])){next=r.t;break}}
+  if(isT){for(const r of rowsSpec){if(r.t!=='witr'&&nowM>=startOf(r.t))next=r.t}}
   $('today').innerHTML=rowsSpec.map(r=>{
-    const v=d&&d.a[r.t];
-    const circle='<button type="button" class="c'+(v==='p'?' p':v==='m'?' x':'')+'" data-a="p" data-t="'+r.t+'" aria-label="'+r.name+' prayed" aria-pressed="'+(v==='p')+'">'+(v==='p'?'\u2713':v==='m'?'\u2715':'')+'</button>';
-    const miss='<button type="button" class="mx'+(v==='m'?' on':'')+'" data-a="m" data-t="'+r.t+'" aria-label="'+r.name+' missed" aria-pressed="'+(v==='m')+'">\u2715</button>';
+    const v=d&&d.a[r.t],off=isT&&nowM<startOf(r.t),dis=off?' disabled':'';
+    const circle='<button type="button" class="c'+(v==='p'?' p':v==='m'?' x':'')+'" data-a="p" data-t="'+r.t+'"'+dis+' aria-label="'+r.name+' prayed" aria-pressed="'+(v==='p')+'">'+(v==='p'?'\u2713':v==='m'?'\u2715':'')+'</button>';
+    const miss='<button type="button" class="mx'+(v==='m'?' on':'')+'" data-a="m" data-t="'+r.t+'"'+dis+' aria-label="'+r.name+' missed" aria-pressed="'+(v==='m')+'">\u2715</button>';
     let sub,mid;
     if(r.slots){
       const dn=r.slots.filter(s=>s.done).length;
-      sub=dn+'/'+r.slots.length+(next===r.t?'':' make-ups');
-      mid=r.slots.length?r.slots.map(s=>'<button type="button" class="pl'+(s.done?' on':'')+'" data-id="'+s.id+'" data-t="'+s.type+'" aria-pressed="'+s.done+'" aria-label="'+N[s.type]+' make-up">'+(s.done?'\u2713 ':'')+SH[s.type]+'</button>').join(''):'<span class="note">none planned</span>';
-    }else{sub=next===r.t?'':'today\u2019s Witr';mid='<span class="note">make-ups shown after Isha in extra weeks</span>'}
-    return '<div class="r'+(next===r.t?' hi':'')+'">'+circle+'<span class="n">'+r.name+'<small>'+(next===r.t?'<span class="badge">Next</span>':'')+sub+'</small></span><span class="q">'+mid+'</span>'+miss+'</div>';
+      sub=dn+'/'+r.slots.length+' done';
+      mid=r.slots.length?r.slots.map(s=>'<button type="button" class="pl'+(s.done?' on':'')+'" data-id="'+s.id+'" data-t="'+s.type+'"'+dis+' aria-pressed="'+s.done+'" aria-label="'+N[s.type]+' make-up">'+(s.done?'\u2713 ':'')+SH[s.type]+'</button>').join(''):'<span class="note">none planned</span>';
+    }else{sub='';mid='<span class="note">make-ups shown after Isha in extra weeks</span>'}
+    const tl=hm(startOf(r.t));
+    const small=off?'starts '+tl:(next===r.t?'<span class="badge">Now</span>'+tl:tl+(sub?' \u00b7 '+sub:''));
+    return '<div class="r'+(next===r.t?' hi':'')+(off?' off':'')+'">'+circle+'<span class="n">'+r.name+'<small>'+small+'</small></span><span class="q">'+mid+'</span>'+miss+'</div>';
   }).join('');
   $('rem').innerHTML=T.map(t=>{
     const o=a.owed[t],dn=Math.min(a.done[t],o),left=Math.max(0,o-a.done[t]);
@@ -340,7 +404,11 @@ function fillSettings(){
   $('s-start').value=S.main.start;
   $('s-roll').value=S.main.roll||'03:30';
   $('s-week').value=isExtra(today())?'x':'n';
+  $('s-method').value=METHODS[S.main.method]?S.main.method:'dubai';
+  $('s-asr').value=S.main.asr==='std'?'std':'hanafi';
+  locInfo();
 }
+$('locBtn').addEventListener('click',()=>detectLoc(true));
 $('save').addEventListener('click',()=>{
   const owed={};
   for(const t of T){const v=Math.max(0,Math.round(Number($('o-'+t).value)||0));owed[t]=v}
@@ -349,6 +417,7 @@ $('save').addEventListener('click',()=>{
   if(/^\d{1,2}:\d{2}$/.test($('s-roll').value))S.main.roll=$('s-roll').value;
   const w=weekIdx(today()),cur=((w%2)+2)%2;
   S.main.parity=$('s-week').value==='x'?cur:1-cur;
+  S.main.method=$('s-method').value;S.main.asr=$('s-asr').value;
   queue('main',S.main);render();fillSettings();
   $('saveMsg').textContent='Settings saved.';
 });
@@ -379,8 +448,8 @@ $('next').addEventListener('click',()=>go(addDays(vd(),1)));
 $('backToday').addEventListener('click',()=>go(null));
 $('hist').addEventListener('click',e=>{const tr=e.target.closest('tr[data-day]');if(tr)go(tr.dataset.day)});
 let lastDay=today();
-const tick=()=>{if(today()!==lastDay){lastDay=today();render()}};
-setInterval(tick,60000);
+const tick=()=>{if(today()!==lastDay)lastDay=today();const a=document.activeElement;if(a&&a.tagName==='INPUT')return;render()};
+setInterval(tick,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 
 function load(o){
@@ -426,6 +495,7 @@ function boot(){
   try{const c=localStorage.getItem(LK);if(c)S=load(JSON.parse(c))}catch(e){}
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
   render();fillSettings();bkInfo();nudge();
+  if(!S.main.loc||S.main.loc.at!==today())detectLoc(false);
 }
 boot();
 
