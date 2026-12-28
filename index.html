@@ -208,7 +208,7 @@ const T=['fajr','dhuhr','asr','maghrib','isha','witr'];
 const N={fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha',witr:'Witr'};
 const RK={fajr:2,dhuhr:4,asr:4,maghrib:3,isha:4,witr:3};
 const TIMES=[['F','Fajr','fajr'],['D','Dhuhr','dhuhr'],['A','Asr','asr'],['M','Maghrib','maghrib'],['I','Isha','isha']];
-const DEF={k:'main',owed:{fajr:12155,dhuhr:4727,asr:4727,maghrib:4727,isha:4727,witr:4727},start:'2026-12-21',parity:1,roll:'03:30',next:{style:'v2',from:'2027-01-04'}};
+const DEF={k:'main',owed:{fajr:12155,dhuhr:5402,asr:5402,maghrib:5402,isha:5402,witr:5402},start:'2026-12-21',parity:1,roll:'03:30',next:{style:'v2',from:'2027-01-04'}};
 const LK='qada-tracker-v1';
 let S={main:JSON.parse(JSON.stringify(DEF)),months:{}};
 const $=i=>document.getElementById(i);
@@ -513,6 +513,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 function load(o){
   const n={main:JSON.parse(JSON.stringify(DEF)),months:{}};
   if(o&&o.main){n.main={...n.main,...o.main,owed:{...n.main.owed,...(o.main.owed||{})}}}
+  if(!n.main.owed40){for(const t of ['dhuhr','asr','maghrib','isha','witr'])if(Number(n.main.owed[t])===4727)n.main.owed[t]=5402;n.main.owed40=1}
   if(o&&o.months)for(const[k,v]of Object.entries(o.months))if(/^m\d{4}-\d{2}$/.test(k)&&v&&typeof v==='object')n.months[k]={k,days:v.days||{}};
   return n;
 }
