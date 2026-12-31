@@ -126,6 +126,7 @@ button:disabled{cursor:default}
 <style>
 .more{display:flex;gap:6px;margin-top:12px}
 .more button{flex:1;min-height:44px;background:#fff;border:1px solid var(--line);border-radius:11px;font-size:13px;font-weight:700}
+#tasBtn{background:#4667a8;color:#fff;border-color:#4667a8;flex:.8}
 .more button[aria-expanded=true]{background:var(--green);color:#fff;border-color:var(--green)}
 .panel{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .panel[hidden]{display:none}
@@ -155,6 +156,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin
   <button type="button" data-p="pRem" aria-expanded="false">Left per prayer</button>
   <button type="button" data-p="pHist" aria-expanded="false">History</button>
   <button type="button" data-p="pSet" aria-expanded="false">Settings</button>
+  <button type="button" id="tasBtn">Tasbeeh</button>
 </div>
 <section class="panel" id="pRem" hidden>
   <table class="prog"><thead><tr><th>Prayer</th><th>Done</th><th>Left</th><th>Cleared by</th></tr></thead><tbody id="prog"></tbody></table>
@@ -200,6 +202,44 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin
 </section>
 <p class="mut" id="st">Saved on this phone.</p>
 <div id="toast" role="status" hidden></div>
+<style>
+#tas{position:fixed;inset:0;z-index:20;background:#4667a8;color:#fff;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#tas[hidden]{display:none}
+#tas.hit{background:#2e9e5b}
+.tt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tt b{font-size:18px}
+.tt button{min-height:40px;padding:6px 14px;border:0;border-radius:11px;background:rgba(255,255,255,.18);color:#fff;font-weight:800;font-size:14px}
+.tpre{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.tpre button{flex:1;min-width:48px;min-height:40px;border:0;border-radius:11px;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:15px}
+.tpre button[aria-pressed=true]{background:#fff;color:#4667a8}
+.tpre input{width:64px;min-height:40px;border:0;border-radius:11px;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:16px;text-align:center}
+.tpre input::placeholder{color:rgba(255,255,255,.7)}
+#tpad{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:22px;background:rgba(255,255,255,.08);margin:8px 0;cursor:pointer;position:relative}
+#tring{width:min(62vw,250px);height:min(62vw,250px);border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff 0 0%,rgba(255,255,255,.18) 0)}
+#tring div{width:86%;height:86%;border-radius:50%;background:#4667a8;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#tas.hit #tring div{background:#2e9e5b}
+#tnum{font-size:76px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#tof{font-size:16px;opacity:.85;margin-top:4px}
+#tround{margin-top:14px;font-size:16px;font-weight:700;opacity:.9;text-align:center}
+#tmsg{position:absolute;top:14px;left:0;right:0;text-align:center;font-size:18px;font-weight:800}
+.tpulse #tnum{transform:scale(1.06)}#tnum{transition:transform .08s}
+.tbot{display:flex;gap:8px}
+.tbot button{flex:1;min-height:46px;border:0;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-weight:800;font-size:15px}
+#thist{font-size:13px;opacity:.85;text-align:center;margin-top:8px;line-height:1.5}
+</style>
+<section id="tas" hidden aria-label="Tasbeeh counter">
+  <div class="tt"><b>Tasbeeh</b><span id="ttoday" style="font-size:14px;opacity:.9"></span><button type="button" id="tclose">Done</button></div>
+  <div class="tpre" id="tpre"></div>
+  <div id="tpad" role="button" aria-label="Tap to count">
+    <div id="tmsg"></div>
+    <div id="tring"><div><span id="tnum">0</span><span id="tof">of 33</span></div></div>
+    <div id="tround"></div>
+    <div style="position:absolute;bottom:12px;font-size:13px;opacity:.7">Tap anywhere here to count</div>
+  </div>
+  <div class="tbot"><button type="button" id="tundo">&minus;1 Undo</button><button type="button" id="treset">Reset</button></div>
+  <div id="thist"></div>
+</section>
+
 
 </main>
 <script>
@@ -451,7 +491,7 @@ function render(){
   for(let i=0;i<14;i++){
     const h=addDays(T0,-i);if(diff(S.main.start,h)<0&&!day(h,false))break;
     const dd=day(h,false),dn=dd?dayDone(dd):0,pl=template(h).reduce((n,tm)=>n+tm.slots.length,0),hc=adaCount(dd);
-    hr.push('<tr class="go'+(h===ds?' sel':'')+'" data-day="'+h+'"><td>'+nice(h)+(isExtra(h)?' \u00b7 extra':'')+'</td><td>'+(hc.p+hc.m?hc.p+'/6':'\u2014')+'</td><td class="'+(dn>=pl?'ok':'')+'">'+dn+'</td><td>'+pl+'</td></tr>');
+    hr.push('<tr class="go'+(h===ds?' sel':'')+'" data-day="'+h+'"><td>'+nice(h)+(planStyle(h)!=='alt'?' \u00b7 '+planStyle(h).toUpperCase():isExtra(h)?' \u00b7 extra':'')+'</td><td>'+(hc.p+hc.m?hc.p+'/6':'\u2014')+'</td><td class="'+(dn>=pl?'ok':'')+'">'+dn+'</td><td>'+pl+'</td></tr>');
   }
   $('hist').innerHTML=hr.join('')||'<tr><td colspan="4" class="mut">No days yet.</td></tr>';
 }
@@ -495,7 +535,8 @@ $('csv').addEventListener('click',async()=>{
   setTimeout(()=>{$('csv').textContent='Copy log as CSV'},2500);
 });
 $('today').addEventListener('click',e=>{const a=e.target.closest('button[data-a]');if(a)return setAda(a.dataset.t,a.dataset.a);const b=e.target.closest('button[data-id]');if(b)toggle(b.dataset.id,b.dataset.t)});
-document.querySelector('.more').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const open=b.getAttribute('aria-expanded')!=='true';document.querySelectorAll('.more button').forEach(x=>{x.setAttribute('aria-expanded','false');$(x.dataset.p).hidden=true});if(open){b.setAttribute('aria-expanded','true');$(b.dataset.p).hidden=false;$(b.dataset.p).scrollIntoView({behavior:'smooth',block:'nearest'})}});
+$('tasBtn').addEventListener('click',()=>tasOpen());
+document.querySelector('.more').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const open=b.getAttribute('aria-expanded')!=='true';document.querySelectorAll('.more button[data-p]').forEach(x=>{x.setAttribute('aria-expanded','false');$(x.dataset.p).hidden=true});if(open){b.setAttribute('aria-expanded','true');$(b.dataset.p).hidden=false;$(b.dataset.p).scrollIntoView({behavior:'smooth',block:'nearest'})}});
 $('adj').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)adjust(b.dataset.k,b.dataset.t,Number(b.dataset.d))});
 $('adj').addEventListener('change',e=>{const i=e.target.closest('input[data-xin]');if(!i)return;const t=i.dataset.xin,ds=vd(),d=day(ds,true);const v=Math.max(0,Math.min(999,Math.round(Number(i.value)||0)));if(v)d.x[t]=v;else delete d.x[t];queue();render()});
 $('adj').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[data-xin]'))e.target.blur()});
@@ -515,6 +556,7 @@ function load(o){
   if(o&&o.main){n.main={...n.main,...o.main,owed:{...n.main.owed,...(o.main.owed||{})}}}
   if(!n.main.owed40){for(const t of ['dhuhr','asr','maghrib','isha','witr'])if(Number(n.main.owed[t])===4727)n.main.owed[t]=5402;n.main.owed40=1}
   if(o&&o.months)for(const[k,v]of Object.entries(o.months))if(/^m\d{4}-\d{2}$/.test(k)&&v&&typeof v==='object')n.months[k]={k,days:v.days||{}};
+  if(o&&o.tas&&typeof o.tas==='object')n.tas={cur:Number(o.tas.cur)||0,target:Number(o.tas.target)>0?Number(o.tas.target):33,days:o.tas.days&&typeof o.tas.days==='object'?o.tas.days:{}};
   return n;
 }
 function bkInfo(){
@@ -550,6 +592,36 @@ $('imp').addEventListener('change',async()=>{
   }catch(e){$('bkMsg').textContent='That file isn\u2019t a Qada tracker backup.'}
   $('imp').value='';
 });
+// ---- Tasbeeh ----
+const TPRE=[7,21,33,41,100];
+function tasState(){if(!S.tas||typeof S.tas!=='object')S.tas={cur:0,target:33,days:{}};S.tas.days=S.tas.days||{};if(!(S.tas.target>0))S.tas.target=33;return S.tas}
+let tasLock=null,tasHitT=0,tasArmed=null;
+function tasSave(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}}
+function tasRender(){
+  const s=tasState(),tg=s.target,c=s.cur,inRound=c%tg,rounds=Math.floor(c/tg),shown=c>0&&inRound===0?tg:inRound;
+  $('tnum').textContent=shown;$('tof').textContent='of '+tg;
+  $('tring').style.background='conic-gradient(#fff 0 '+(shown/tg*100).toFixed(2)+'%,rgba(255,255,255,.18) 0)';
+  $('tround').textContent=c?('Total '+c+(rounds?' \u00b7 '+rounds+' round'+(rounds>1?'s':'')+' of '+tg+' done':'')):'';
+  $('tpre').innerHTML=TPRE.map(n=>'<button type="button" data-tg="'+n+'" aria-pressed="'+(n===tg)+'">'+n+'</button>').join('')+'<input id="tcustom" type="number" inputmode="numeric" min="1" placeholder="Own" value="'+(TPRE.includes(tg)?'':tg)+'" aria-label="Your own target">';
+  const td=today();$('ttoday').textContent='Today: '+(Number(s.days[td])||0);
+  const hist=[];for(let i=1;i<=6;i++){const d=addDays(td,-i),v=Number(s.days[d])||0;if(v)hist.push(nice(d)+': '+v)}
+  $('thist').textContent=hist.length?'Earlier: '+hist.join(' \u00b7 '):'';
+}
+function tasTap(){
+  const s=tasState();s.cur++;const td=today();s.days[td]=(Number(s.days[td])||0)+1;tasSave();
+  const pad=$('tpad');pad.classList.add('tpulse');setTimeout(()=>pad.classList.remove('tpulse'),90);
+  if(s.cur%s.target===0){$('tas').classList.add('hit');$('tmsg').textContent='\u2713 '+s.target+' complete';clearTimeout(tasHitT);tasHitT=setTimeout(()=>{$('tas').classList.remove('hit');$('tmsg').textContent=''},1600)}
+  tasRender();
+}
+$('tpad').addEventListener('pointerdown',e=>{e.preventDefault();tasTap()});
+$('tpre').addEventListener('click',e=>{const b=e.target.closest('button[data-tg]');if(!b)return;const s=tasState();s.target=+b.dataset.tg;s.cur=0;tasSave();tasRender()});
+$('tpre').addEventListener('change',e=>{if(e.target.id!=='tcustom')return;const v=Math.round(Number(e.target.value));if(v>0&&v<100000){const s=tasState();s.target=v;s.cur=0;tasSave()}tasRender()});
+$('tundo').addEventListener('click',()=>{const s=tasState();if(s.cur>0){s.cur--;const td=today();if(Number(s.days[td])>0)s.days[td]--;tasSave()}tasRender()});
+$('treset').addEventListener('click',()=>{const b=$('treset');if(tasArmed){clearTimeout(tasArmed);tasArmed=null;tasState().cur=0;tasSave();b.textContent='Reset';tasRender()}else{b.textContent='Tap again to reset';tasArmed=setTimeout(()=>{tasArmed=null;b.textContent='Reset'},2500)}});
+async function tasOpen(){$('tas').hidden=false;document.body.style.overflow='hidden';tasRender();try{if(navigator.wakeLock)tasLock=await navigator.wakeLock.request('screen')}catch(e){}}
+function tasClose(){$('tas').hidden=true;document.body.style.overflow='';try{tasLock&&tasLock.release()}catch(e){}tasLock=null}
+$('tclose').addEventListener('click',tasClose);
+document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&!$('tas').hidden){try{if(navigator.wakeLock)tasLock=await navigator.wakeLock.request('screen')}catch(e){}}});
 function boot(){
   try{const c=localStorage.getItem(LK);if(c)S=load(JSON.parse(c))}catch(e){}
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
