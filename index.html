@@ -323,6 +323,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin
   <div class="sec">
     <h3>What you owe</h3>
     <p class="hint">Your own estimate of missed prayers in total. Done make-ups are subtracted automatically.</p>
+    <button type="button" id="estBtn2" class="estOpen2"><svg class="cog" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Estimate from age &amp; % missed</button>
     <div class="owe">
       <label>Fajr<input id="o-fajr" type="number" inputmode="numeric" min="0"></label>
       <label>Dhuhr<input id="o-dhuhr" type="number" inputmode="numeric" min="0"></label>
@@ -420,6 +421,18 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin
 .tbot{display:flex;gap:8px}
 .tbot button{flex:1;min-height:46px;border:0;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-weight:800;font-size:15px}
 #thist{font-size:13px;opacity:.85;text-align:center;margin-top:8px;line-height:1.5}
+
+/* header: never overlap (gear always visible) */
+:root{--fardSize:min(29px,6.9vw);--rakSize:min(23px,5.5vw)}
+.sum{gap:8px!important;justify-content:space-between!important}
+.sumL{flex:none!important}
+.sumL b small,.rak small{font-size:min(13px,3.1vw)!important}
+.gear{width:28px!important;height:28px!important;margin-left:5px!important;vertical-align:4px!important;flex:none}
+.endsBox{flex:1 1 auto!important;min-width:0!important;max-width:206px!important;container-type:inline-size;overflow:hidden;padding:5px 8px 6px!important}
+.eg{gap:1px 6px!important;justify-content:space-between!important}
+.eg span,.eg b{font-size:clamp(9px,6.4cqw,12.5px)!important}
+.eh,.eh b{font-size:clamp(9px,6.1cqw,12px)!important}
+.estOpen2{display:flex;align-items:center;gap:8px;width:100%;justify-content:center;margin:2px 0 10px;padding:11px;border-radius:12px;border:1.5px solid #4667a8;background:#eef2fa;color:#2f4f8f;font-weight:800;font-size:15px}.estOpen2 svg{width:19px;height:19px;fill:none;stroke:#4667a8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <section id="tas" hidden aria-label="Tasbeeh counter">
   <div class="tt"><b>Tasbeeh</b><span id="ttoday" style="font-size:14px;opacity:.9"></span><button type="button" id="tclose">Done</button></div>
@@ -873,7 +886,7 @@ function estResults(){
 }
 function estOpen(){ES=estDefaults();$('eAge').value=ES.age;$('eFrom').value=ES.from;estPerHTML();estStagesHTML();estRender();$('estDim').hidden=false;$('est').hidden=false;document.body.style.overflow='hidden'}
 function estClose(){$('estDim').hidden=true;$('est').hidden=true;document.body.style.overflow=''}
-$('gearBtn').addEventListener('click',estOpen);$('estClose').addEventListener('click',estClose);$('estDim').addEventListener('click',estClose);
+$('gearBtn').addEventListener('click',estOpen);$('estBtn2').addEventListener('click',estOpen);$('estClose').addEventListener('click',estClose);$('estDim').addEventListener('click',estClose);
 document.querySelector('.etabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b){ES.tab=b.dataset.tab;estRender()}});
 $('eAge').addEventListener('input',()=>{const v=Number($('eAge').value);if(v>0&&v<130){ES.age=v;estResults()}});
 $('eFrom').addEventListener('input',()=>{const v=Number($('eFrom').value);if(v>0&&v<30){ES.from=v;estResults()}});
