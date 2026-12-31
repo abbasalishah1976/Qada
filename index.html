@@ -24,10 +24,40 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .mut{color:var(--mut);font-size:13px}
 h4{font-size:12px;color:var(--mut);margin:16px 0 6px;font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* layout B, larger */
+html,body{min-height:100%!important}
+main{min-height:100vh!important;min-height:100dvh!important;display:flex!important;flex-direction:column!important;max-width:560px!important}
+.sp1{flex:1 1 0!important;min-height:8px!important}.sp2{flex:3 1 0!important;min-height:16px!important}
+body{font-size:16px!important}
+.nav{width:40px!important;height:40px!important}
+.d b{font-size:17px!important}.d>span{font-size:14px!important}
+.sum{align-items:center!important;margin:12px 0 6px!important;flex-wrap:nowrap!important}
+.sum b{font-size:30px!important}.sum b small{font-size:14px!important}
+.sumR{display:flex!important;flex-direction:column!important;align-items:flex-end!important;text-align:right!important;font-size:14px!important;color:var(--mut)!important;line-height:1.35!important}
+.r{min-height:56px!important;padding:6px 10px 6px 12px!important}
+.n{width:116px!important}.n{font-size:17px!important}.n small{font-size:13px!important;letter-spacing:0!important;white-space:nowrap!important}
+.dotnow{display:inline-block!important;width:9px!important;height:9px!important;border-radius:50%!important;background:#fff!important;margin-right:5px!important;vertical-align:1px!important}
+.c{width:32px!important;height:32px!important;font-size:15px!important}
+.pl{height:34px!important;min-width:38px!important;width:38px!important;padding:0!important;font-size:14px!important;font-weight:800!important}
+.q{gap:7px!important;flex-wrap:nowrap!important}
+.q .note{font-size:13px!important;white-space:nowrap!important}
+.mx{width:34px!important;height:34px!important;font-size:15px!important}
+.legend{font-size:14px!important;margin:7px 2px 0!important}
+h4#elseH{font-size:13px!important;margin:12px 0 6px!important;letter-spacing:0!important}
+.ex{gap:6px!important}
+.ex>div{font-size:15px!important;padding:6px 6px 6px 11px!important}
+.step button{width:36px!important;height:36px!important;font-size:19px!important}
+.step input{width:46px!important;height:36px!important;font-size:16px!important}
+.more{margin-top:12px!important}
+.more button{font-size:14px!important;min-height:46px!important;white-space:nowrap!important}
+.more button[data-p="pRem"]{flex:1.35!important}
+#tasBtn{flex:1!important}
+#st{margin-top:10px!important;font-size:12px!important}
 </style>
 </head>
 <body>
-<main>
+<main><div class="sp1"></div>
 
 <style>
 .top{display:flex;align-items:center;gap:8px}
@@ -59,17 +89,15 @@ h4{font-size:12px;color:var(--mut);margin:16px 0 6px;font-weight:700}
   <button class="nav" id="next" type="button" aria-label="Next day">&#8250;</button>
 </header>
 <div class="past" id="pastBar" hidden><span id="pastTxt"></span><button type="button" id="backToday">Back to today</button></div>
-<div class="sum"><b><span id="left">0</span><small>fard left</small></b><span id="sumTxt"></span></div>
+<div class="sum"><b><span id="left">0</span><small>fard left</small></b><span class="sumR"><span id="sumTxt"></span><span id="witrLeft"></span></span></div>
 <div class="bar"><i id="pbar" style="width:0%"></i></div>
 <style>
-.ends{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:2px 0 6px}
-.ends span{background:#fff;border:1px solid var(--line);border-radius:9px;padding:4px 2px;text-align:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
-.ends b{display:block;font-size:13px;color:#4667a8}
-.ends .all{background:#4667a8;border-color:#4667a8;color:#fff}.ends .all b{color:#fff}
+.ends{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin:7px 0 10px;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.ends span{white-space:nowrap}
+.ends b{color:#4667a8;margin-right:3px}
 </style>
-<div class="meta"><span>Cleared by (mm/yy), on plan</span><span id="witrLeft"></span></div>
-<div class="ends" id="ends"></div>
-<div class="meta" style="margin-top:0"><span id="fin"></span></div>
+<div class="ends" id="ends" aria-label="Cleared by month and year, on plan"></div>
+<span id="fin" hidden></span>
 
 <style>
 .list{border:1px solid transparent;color:var(--rowInk);border-radius:18px;overflow:hidden;background:var(--row);box-shadow:0 1px 3px rgba(20,60,40,.06)}
@@ -101,7 +129,7 @@ button:disabled{cursor:default}
 .legend b{color:var(--ink)}
 </style>
 <div class="list" id="today"></div>
-<div class="legend"><span><b>&#9675;</b> tap = prayed</span><span><b>&#10005;</b> tap = missed</span><span><b>Pills</b> tap = make-up done</span></div>
+<div class="legend"><span>&#9675; prayed &middot; &#10005; missed &middot; letters = make-ups, tap to tick</span></div>
 
 <style>
 .ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -241,7 +269,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin
 </section>
 
 
-</main>
+<div class="sp2"></div></main>
 <script>
 {
 const T=['fajr','dhuhr','asr','maghrib','isha','witr'];
@@ -440,15 +468,15 @@ function render(){
   $('pastBar').hidden=isT;$('pastTxt').textContent='Editing '+nice(ds);
   const planned=p.reduce((n,tm)=>n+tm.slots.length,0),tdone=d?dayDone(d):0,ac=adaCount(d);
   $('left').textContent=fmt(R);
-  $('sumTxt').textContent=tdone+'/'+planned+' make-ups \u00b7 '+ac.p+'/6 prayed'+(ac.m?' \u00b7 '+ac.m+' missed':'');
+  $('sumTxt').textContent=tdone+'/'+planned+' make-ups \u00b7 '+ac.p+'/6 prayed';
   $('pbar').style.width=(O?Math.min(100,D/O*100):0).toFixed(2)+'%';
-  $('witrLeft').textContent='Witr left '+fmt(Math.max(0,a.owed.witr-a.done.witr));
+  $('witrLeft').textContent=(ac.m?ac.m+' missed \u00b7 ':'')+'Witr left '+fmt(Math.max(0,a.owed.witr-a.done.witr));
   const avg=(template(T0).reduce((n,tm)=>n+tm.slots.length,0)+template(addDays(T0,7)).reduce((n,tm)=>n+tm.slots.length,0))/2;
   const leftBy={};for(const t of T)leftBy[t]=Math.max(0,a.owed[t]-a.done[t]);
   const PJ=project(T0,leftBy);let last=T0;for(const t of T)if(PJ[t]&&PJ[t]>last)last=PJ[t];
   const my=x=>{const[yy,mm]=x.split('-');return mm+'/'+yy.slice(2)};
   const AB={fajr:'F',dhuhr:'D',asr:'A',maghrib:'M',isha:'I',witr:'W'};
-  $('ends').innerHTML=RA?T.map(t=>'<span><b>'+AB[t]+'</b> '+(leftBy[t]?my(PJ[t]||T0):'\u2713')+'</span>').join('')+'<span class="all"><b>All</b> '+my(last)+'</span>':'<span class="all">All make-ups complete</span>';
+  $('ends').innerHTML=RA?T.map(t=>'<span><b>'+AB[t]+'</b>'+(leftBy[t]?my(PJ[t]||T0):'\u2713')+'</span>').join('')+'<span><b>All</b>'+my(last)+'</span>':'<span>All make-ups complete</span>';
   let fin='';
   const since=diff(S.main.start,T0)+1;
   if(since>=14&&RA){
@@ -471,10 +499,10 @@ function render(){
     if(r.slots){
       const dn=r.slots.filter(s=>s.done).length;
       sub=dn+'/'+r.slots.length+' done';
-      mid=r.slots.length?r.slots.map(s=>'<button type="button" class="pl'+(s.done?' on':'')+'" data-id="'+s.id+'" data-t="'+s.type+'"'+dis+' aria-pressed="'+s.done+'" aria-label="'+N[s.type]+' make-up">'+(s.done?'\u2713 ':'')+SH[s.type]+'</button>').join(''):'<span class="note">none planned</span>';
-    }else{sub='';mid='<span class="note">'+(planStyle(ds)==='alt'?'make-ups shown after Isha in extra weeks':'make-ups start once Fajr is cleared ('+(PJ.fajr?my(PJ.fajr):'later')+')')+'</span>'}
+      mid=r.slots.length?r.slots.map(s=>'<button type="button" class="pl'+(s.done?' on':'')+'" data-id="'+s.id+'" data-t="'+s.type+'"'+dis+' aria-pressed="'+s.done+'" aria-label="'+N[s.type]+' make-up">'+AB[s.type]+'</button>').join(''):'<span class="note">none planned</span>';
+    }else{sub='';mid='<span class="note">'+(planStyle(ds)==='alt'?'in extra weeks':'from '+(PJ.fajr?my(PJ.fajr):'later'))+'</span>'}
     const tl=hm(startOf(r.t));
-    const small=off?'starts '+tl:(next===r.t?'<span class="badge">Now</span>'+tl:tl+(sub?' \u00b7 '+sub:''));
+    const small=next===r.t?'<span class="dotnow"></span>Now '+tl:tl;
     return '<div class="r'+(next===r.t?' hi':'')+(off?' off':'')+'">'+circle+'<span class="n">'+r.name+'<small>'+small+'</small></span><span class="q">'+mid+'</span>'+miss+'</div>';
   }).join('');
   let tO=0,tD=0,tL=0;
@@ -482,7 +510,7 @@ function render(){
     const o=a.owed[t],dn=Math.min(a.done[t],o),left=Math.max(0,o-a.done[t]);tO+=o;tD+=dn;tL+=left;
     return '<tr><td><b>'+N[t]+'</b><i><s style="width:'+(o?(dn/o*100).toFixed(2):0)+'%"></s></i></td><td>'+fmt(dn)+'</td><td>'+fmt(left)+'</td><td>'+(left?my(PJ[t]||T0):'Done')+'</td></tr>';
   }).join('')+'<tr class="tot"><td><b>Total</b></td><td>'+fmt(tD)+'</td><td>'+fmt(tL)+'</td><td>'+(tL?my(last):'Done')+'</td></tr>';
-  $('elseH').textContent='Extra make-ups '+(isT?'today':'on '+nice(ds));
+  $('elseH').textContent='EXTRA MAKE-UPS'+(isT?'':' \u00b7 '+nice(ds))+(fin?' \u00b7 '+fin.replace(/^At your pace \([^)]*\): all done /,'at your pace: all done '):'');
   $('adj').innerHTML=T.map(t=>{
     const x=d?Number(d.x[t])||0:0;
     return '<div>'+N[t]+'<span class="step"><button type="button" data-k="x" data-t="'+t+'" data-d="-1" aria-label="One less extra '+N[t]+'">\u2212</button><input type="number" inputmode="numeric" min="0" step="1" value="'+x+'" data-xin="'+t+'" aria-label="Extra '+N[t]+' make-ups"><button type="button" data-k="x" data-t="'+t+'" data-d="1" aria-label="One more extra '+N[t]+'">+</button></span></div>';
