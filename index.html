@@ -43,7 +43,7 @@ body{font-size:15px!important}
 .n{width:116px!important}
 .n{font-size:16px!important}
 .n small{font-size:12px!important;letter-spacing:0!important;white-space:nowrap!important}
-.dotnow{display:inline-block!important;width:9px!important;height:9px!important;border-radius:50%!important;background:#fff!important;margin-right:5px!important;vertical-align:1px!important}
+.dotnow{display:inline-block!important;width:9px!important;height:9px!important;border-radius:50%!important;background:#ffc928!important;box-shadow:0 0 0 2px rgba(255,201,40,.3)!important;margin-right:5px!important;vertical-align:1px!important}
 .c{width:32px!important;height:32px!important;font-size:14px!important}
 .pl{height:34px!important;min-width:38px!important;width:38px!important;padding:0!important;font-size:13px!important;font-weight:800!important}
 .q{gap:7px!important;flex-wrap:nowrap!important}
@@ -235,11 +235,8 @@ main{padding-bottom:max(10px,env(safe-area-inset-bottom))!important;padding-top:
 .q .note{font-size:12px;color:var(--rowMut);align-self:center;text-align:end}
 .mx{width:38px;height:38px;border-radius:11px;border:0;background:rgba(255,255,255,.16);color:#eef1e8;font-size:16px;font-weight:800;flex:none;padding:0}
 .mx.on{background:var(--red);color:#fff}
-.r.off{background:var(--oliveOff)}
-.r.off:nth-child(even){background:var(--lavOff)}
-.r.off .c,.r.off .pl,.r.off .mx,.r.off .note{opacity:.4}
-.r.off .n{opacity:.75}
-.r.off .pl,.r.off .mx{box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.r.off button:disabled{pointer-events:none}
+.r.off{cursor:default}
 .r.off .n{color:var(--rowInk)}
 button:disabled{cursor:default}
 .n small{white-space:nowrap}
@@ -674,7 +671,7 @@ function render(){
     }else{sub='';mid='<span class="note">'+(planStyle(ds)==='alt'?'in extra weeks':'from '+(PJ.fajr?my(PJ.fajr):'later'))+'</span>'}
     const tl=hm(startOf(r.t));
     const small=next===r.t?'<span class="dotnow"></span>Now '+tl:tl;
-    return '<div class="r'+(next===r.t?' hi':'')+(off?' off':'')+'">'+circle+'<span class="n">'+r.name+'<small>'+small+'</small></span><span class="q">'+mid+'</span>'+miss+'</div>';
+    return '<div class="r'+(next===r.t?' hi':'')+(off?' off':'')+'" data-at="'+tl+'">'+circle+'<span class="n">'+r.name+'<small>'+small+'</small></span><span class="q">'+mid+'</span>'+miss+'</div>';
   }).join('');
   let tO=0,tD=0,tL=0;
   $('prog').innerHTML=T.map(t=>{
@@ -753,7 +750,7 @@ $('csv').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(txt);$('csv').textContent='Copied'}catch(e){$('csv').textContent='Select the text below to copy'}
   setTimeout(()=>{$('csv').textContent='Copy log as CSV'},2500);
 });
-$('today').addEventListener('click',e=>{const a=e.target.closest('button[data-a]');if(a)return setAda(a.dataset.t,a.dataset.a);const b=e.target.closest('button[data-id]');if(b)toggle(b.dataset.id,b.dataset.t)});
+$('today').addEventListener('click',e=>{const off=e.target.closest('.r.off');if(off){const nm=off.querySelector('.n');toast((nm?nm.firstChild.textContent:'This prayer')+' hasn\u2019t started yet ('+(off.dataset.at||'')+')');return}const a=e.target.closest('button[data-a]');if(a)return setAda(a.dataset.t,a.dataset.a);const b=e.target.closest('button[data-id]');if(b)toggle(b.dataset.id,b.dataset.t)});
 $('tasBtn').addEventListener('click',()=>tasOpen());
 document.querySelector('.more').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const open=b.getAttribute('aria-expanded')!=='true';document.querySelectorAll('.more button[data-p]').forEach(x=>{x.setAttribute('aria-expanded','false');$(x.dataset.p).hidden=true});if(open){b.setAttribute('aria-expanded','true');$(b.dataset.p).hidden=false;$(b.dataset.p).scrollIntoView({behavior:'smooth',block:'nearest'})}});
 $('adj').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)adjust(b.dataset.k,b.dataset.t,Number(b.dataset.d))});
