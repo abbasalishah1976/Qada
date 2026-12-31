@@ -13,7 +13,7 @@
 <link rel="icon" href="icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--olive:#4667a8;--lav:#4667a8;--oliveOff:#7f90ae;--lavOff:#7f90ae;--rowInk:#f3f5ef;--rowMut:#d3d8cc;--bg:#f6faf7;--card:#edf3ef;--row:#ffffff;--hi:#eaf6ee;--line:#e1e9e4;--ink:#16211c;--mut:#62706a;--green:#2e9e5b;--red:#cf4a40;--chip:#eef2f0;--ring:#b9c7c0}
+:root{color-scheme:light;--olive:#4667a8;--lav:#4667a8;--oliveOff:#7f90ae;--lavOff:#7f90ae;--rowInk:#f3f5ef;--rowMut:#e6eaf3;--bg:#f6faf7;--card:#edf3ef;--row:#ffffff;--hi:#eaf6ee;--line:#e1e9e4;--ink:#16211c;--mut:#3f4b45;--green:#2e9e5b;--red:#cf4a40;--chip:#eef2f0;--ring:#b9c7c0}
 *{box-sizing:border-box;min-width:0}
 html,body,button,input{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 Manrope,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -63,7 +63,7 @@ h4#elseH{font-size:12px!important;margin:12px 0 6px!important;letter-spacing:0!i
 
 /* fit one screen (usable height after status bar + home bar) */
 .sp1{flex:.55 1 0!important;min-height:4px!important}.sp2{flex:1 1 0!important;min-height:8px!important}
-.r{min-height:52px!important;padding:5px 10px 5px 12px!important}
+.r{min-height:50px!important;padding:4px 10px 4px 12px!important}
 .ends{flex-wrap:nowrap!important;font-size:12px!important;margin:6px 0 9px!important;letter-spacing:-.3px!important}
 .ends b{margin-right:2px!important}
 .sum{margin:10px 0 5px!important}
@@ -75,6 +75,104 @@ h4#elseH{margin:10px 0 5px!important}
 #st{display:none!important}
 main{padding-bottom:max(10px,env(safe-area-inset-bottom))!important;padding-top:max(10px,env(safe-area-inset-top))!important}
 .pl,.mx{height:32px!important}.c{width:30px!important;height:30px!important}
+
+/* header: dates block + rak'ahs */
+.sum{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;flex-wrap:nowrap!important;margin:8px 0 7px!important}
+.sumL{display:flex;flex-direction:column;min-width:0}
+.sumL b{font-size:29px;font-weight:800;line-height:1;white-space:nowrap}
+.sumL b small{font-size:13px;color:var(--mut);font-weight:700;margin-left:4px}
+.rak{margin-top:6px;white-space:nowrap;line-height:1}
+.rak b{font-size:var(--rakSize,23px)!important;font-weight:800!important;color:var(--ink)!important;letter-spacing:-.01em!important}
+.rak small{font-size:13px!important;color:var(--mut)!important;font-weight:700!important;margin-left:4px!important}
+.sumL>b{font-size:var(--fardSize,29px)!important}
+.endsBox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px 9px 6px;flex:none}
+.eh{font-size:11px;color:var(--mut);font-weight:700;margin-bottom:2px;white-space:nowrap}
+.eh b{color:#4667a8;font-size:12px}
+.eg{display:grid;grid-template-columns:repeat(3,auto);gap:1px 10px}
+.eg span{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.2px}
+.eg b{color:#4667a8!important;margin-right:3px!important;font-size:12.5px!important;font-weight:800!important;letter-spacing:0!important}
+.eh b{font-size:12px!important;color:#4667a8!important;font-weight:800!important;letter-spacing:0!important}
+.bar{margin-bottom:9px!important}
+
+/* menu: icon buttons */
+.more{gap:8px!important}
+.more button{flex:1!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-height:54px!important;padding:6px 2px!important;background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:14px!important;font-size:12px!important;font-weight:700!important;box-shadow:0 1px 2px rgba(20,40,80,.05)!important}
+.more button svg{width:22px;height:22px;fill:none;stroke:#4667a8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.more button[aria-expanded=true]{background:#eef2fb!important;border-color:#4667a8!important;color:var(--ink)!important}
+.more button[data-p="pRem"]{flex:1!important}
+/* darker small text */
+.legend,.eh,.rak,.d>span,h4#elseH,.sumL b small{color:var(--mut)!important}
+
+/* settings form */
+.set{padding:4px 12px 10px!important}
+.set .sec{padding:12px 0;border-bottom:1px solid var(--line)}
+.set .sec:last-child{border-bottom:0}
+.set h3{font-size:16px;margin:0 0 3px;font-weight:800}
+.set .hint{font-size:13px;color:var(--mut);margin:0 0 9px;line-height:1.4}
+.progs{display:grid;gap:8px;margin-bottom:10px}
+.prog{display:block;text-align:start;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px 10px 40px;position:relative;font:inherit;color:var(--ink)}
+.prog::before{content:"";position:absolute;left:13px;top:13px;width:16px;height:16px;border-radius:50%;border:2px solid #9aa8c2;background:#fff}
+.prog[aria-checked=true]{border-color:#4667a8;background:#eef2fb}
+.prog[aria-checked=true]::before{border-color:#4667a8;box-shadow:inset 0 0 0 4px #fff;background:#4667a8}
+.prog .pt{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.prog .pt b{font-size:15px}
+.prog .pt em{font-style:normal;font-size:12.5px;font-weight:800;color:#4667a8;white-space:nowrap}
+.prog .pd{display:block;font-size:13px;color:var(--ink);margin-top:3px}
+.prog .pn{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.set label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--ink)}
+.set input,.set select{font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--bg);min-height:44px;width:100%;color:var(--ink)}
+.set .f1{margin-top:8px}
+.owe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.owe input{text-align:center;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.locRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.btn.sm{min-height:38px;padding:6px 14px}
+.saveBar{position:sticky;bottom:8px;display:flex;align-items:center;gap:12px;padding:10px 0;background:#fff;z-index:2}
+.saveBar .btn{flex:1;min-height:46px;font-size:15px;background:#4667a8}
+.saveBar span{font-size:13px;font-weight:700;color:var(--green);min-width:80px}
+.set .row2{gap:6px}.set .row2 .btn{flex:1;font-size:13px;padding:8px 6px}
+.altOnly[hidden]{display:none}
+#exp{background:#c9930a!important;color:#1f1600!important;border:0!important}
+/* gear + estimate sheet */
+.gear{width:30px;height:30px;border-radius:9px;background:#fff;border:1px solid var(--line);display:inline-grid;place-items:center;vertical-align:5px;margin-left:7px;padding:0;box-shadow:0 1px 2px rgba(0,0,0,.06);font-size:0!important}
+.gear svg,.more button svg.cog{width:19px;height:19px;fill:none;stroke:#4667a8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#estDim{position:fixed;inset:0;background:rgba(15,22,40,.45);z-index:30}
+#estDim[hidden],#est[hidden]{display:none}
+#est{position:fixed;left:0;right:0;bottom:0;z-index:31;max-height:92vh;max-height:92dvh;overflow-y:auto;background:#fff;border-radius:22px 22px 0 0;padding:10px max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-shadow:0 -6px 24px rgba(0,0,0,.2);max-width:560px;margin:0 auto}
+#est .grab{width:42px;height:5px;border-radius:9px;background:#d5dbe5;margin:0 auto 8px}
+.ehd{display:flex;justify-content:space-between;align-items:center}.ehd b{font-size:18px}
+.ehd button{border:0;background:none;color:#4667a8;font-weight:800;font-size:15px;min-height:40px;padding:0 4px}
+.esub{font-size:13px;color:var(--mut);margin:2px 0 10px}
+.etabs{display:flex;background:#eef1f6;border-radius:11px;padding:3px;margin-bottom:10px}
+.etabs button{flex:1;border:0;background:none;font-size:13.5px;font-weight:700;padding:8px 0;border-radius:9px;color:var(--mut)}
+.etabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.etwo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+#est label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--ink)}
+#est input[type=number]{font-size:16px;font-weight:700;border:1px solid var(--line);background:var(--bg);border-radius:11px;height:42px;padding:0 12px;width:100%;color:var(--ink)}
+.elab{font-size:12.5px;font-weight:700;margin:2px 0 2px}
+.esl{display:grid;grid-template-columns:70px 1fr 50px;align-items:center;gap:8px;margin:4px 0;font-size:14px;font-weight:700}
+.esl input[type=range]{width:100%;accent-color:#4667a8;height:28px}
+.esl output{text-align:right;color:#4667a8;font-weight:800}
+.echips{display:flex;gap:6px;align-items:center;margin:4px 0 8px;flex-wrap:wrap}
+.echips span{font-size:12.5px;font-weight:700}
+.echips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;min-height:34px}
+.echips button.on{background:#4667a8;color:#fff;border-color:#4667a8}
+.estg{display:grid;grid-template-columns:1fr 1fr 80px 30px;gap:6px;align-items:center;margin:5px 0}
+.estgH span{font-size:12px;color:var(--mut);font-weight:700}
+.estg input{text-align:center;padding:0!important}
+.estg .rm{border:0;background:none;color:var(--red);font-size:18px;font-weight:800;min-height:36px}
+.eadd{border:0;background:none;color:#4667a8;font-weight:800;font-size:13.5px;padding:4px 0 8px}
+.eres{background:#f3f6fb;border-radius:14px;padding:10px 12px;margin:8px 0}
+.eres .t{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);font-weight:700;margin-bottom:4px}
+.eres .rr{display:grid;grid-template-columns:1fr 56px 80px;font-size:13.5px;padding:2px 0;font-variant-numeric:tabular-nums}
+.eres .rr span:nth-child(2){color:var(--mut);text-align:right}.eres .rr b{text-align:right}
+.eres .tot{display:flex;justify-content:space-between;border-top:1px solid #dfe5ef;margin-top:5px;padding-top:5px;font-weight:800}
+.emode{display:flex;gap:8px;margin:8px 0}
+.emode button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px 4px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.emode button small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.emode button[aria-checked=true]{border-color:#4667a8;background:#eef2fb}
+.eapply{width:100%;border:0;background:#4667a8;color:#fff;border-radius:12px;font-weight:800;padding:13px;font-size:15px;min-height:48px}
+.enote{font-size:12px;color:var(--mut);text-align:center;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -110,14 +208,13 @@ main{padding-bottom:max(10px,env(safe-area-inset-bottom))!important;padding-top:
   <button class="nav" id="next" type="button" aria-label="Next day">&#8250;</button>
 </header>
 <div class="past" id="pastBar" hidden><span id="pastTxt"></span><button type="button" id="backToday">Back to today</button></div>
-<div class="sum"><b><span id="left">0</span><small>fard left</small></b><span class="sumR"><span id="sumTxt"></span><span id="witrLeft"></span></span></div>
+<div class="sum"><div class="sumL"><b><span id="left">0</span><small>fard left</small><button type="button" class="gear" id="gearBtn" aria-label="Estimate what you owe"><svg class="cog" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></b><span id="rakLeft" class="rak"></span></div><div class="endsBox" id="ends" aria-label="Cleared by month and year, on plan"></div><span hidden><span id="sumTxt"></span><span id="witrLeft"></span></span></div>
 <div class="bar"><i id="pbar" style="width:0%"></i></div>
 <style>
 .ends{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin:7px 0 10px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
 .ends span{white-space:nowrap}
 .ends b{color:#4667a8;margin-right:3px}
 </style>
-<div class="ends" id="ends" aria-label="Cleared by month and year, on plan"></div>
 <span id="fin" hidden></span>
 
 <style>
@@ -175,7 +272,7 @@ button:disabled{cursor:default}
 <style>
 .more{display:flex;gap:6px;margin-top:12px}
 .more button{flex:1;min-height:44px;background:#fff;border:1px solid var(--line);border-radius:11px;font-size:13px;font-weight:700}
-#tasBtn{background:#4667a8;color:#fff;border-color:#4667a8;flex:.8}
+
 .more button[aria-expanded=true]{background:var(--green);color:#fff;border-color:var(--green)}
 .panel{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .panel[hidden]{display:none}
@@ -202,10 +299,10 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin
 #toast[hidden]{display:none}
 </style>
 <div class="more">
-  <button type="button" data-p="pRem" aria-expanded="false">Left per prayer</button>
-  <button type="button" data-p="pHist" aria-expanded="false">History</button>
-  <button type="button" data-p="pSet" aria-expanded="false">Settings</button>
-  <button type="button" id="tasBtn">Tasbeeh</button>
+  <button type="button" data-p="pRem" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Per prayer</span></button>
+  <button type="button" data-p="pHist" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>History</span></button>
+  <button type="button" data-p="pSet" aria-expanded="false"><svg class="cog" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
+  <button type="button" id="tasBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="4" r="1.55"/><circle cx="5.5" cy="7.6" r="1.55"/><circle cx="6.9" cy="10.9" r="1.55"/><circle cx="9.2" cy="13.5" r="1.55"/><circle cx="12" cy="14.6" r="1.55"/><circle cx="14.8" cy="13.5" r="1.55"/><circle cx="17.1" cy="10.9" r="1.55"/><circle cx="18.5" cy="7.6" r="1.55"/><circle cx="19" cy="4" r="1.55"/><path d="M12 16.2v3.2M10.3 21.2l1.7-1.8 1.7 1.8"/></svg><span>Tasbeeh</span></button>
 </div>
 <section class="panel" id="pRem" hidden>
   <table class="prog"><thead><tr><th>Prayer</th><th>Done</th><th>Left</th><th>Cleared by</th></tr></thead><tbody id="prog"></tbody></table>
@@ -214,43 +311,94 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin
   <p class="mut" style="margin:0 0 6px">Last 14 days. Tap a day to open it.</p>
   <table class="hist"><thead><tr><th>Day</th><th>Prayed</th><th>Make-ups</th><th>Plan</th></tr></thead><tbody id="hist"></tbody></table>
 </section>
-<section class="panel" id="pSet" hidden>
-  <p class="mut" style="margin:0">Total owed for each prayer, from your own estimate.</p>
-  <div class="grid">
-    <label>Fajr<input id="o-fajr" type="number" inputmode="numeric" min="0"></label>
-    <label>Dhuhr<input id="o-dhuhr" type="number" inputmode="numeric" min="0"></label>
-    <label>Asr<input id="o-asr" type="number" inputmode="numeric" min="0"></label>
-    <label>Maghrib<input id="o-maghrib" type="number" inputmode="numeric" min="0"></label>
-    <label>Isha<input id="o-isha" type="number" inputmode="numeric" min="0"></label>
-    <label>Witr<input id="o-witr" type="number" inputmode="numeric" min="0"></label>
-    <label>Plan start date<input id="s-start" type="date"></label>
-    <label>New day starts at<input id="s-roll" type="time"></label>
-    <label>Plan from date<select id="s-plan"><option value="v2">Version 2 (own q + 2 Fajr q)</option><option value="v1">Version 1 (own q + 1 Fajr q)</option><option value="alt">Keep alternating weeks</option></select></label>
-    <label>Starting<input id="s-planFrom" type="date"></label>
-    <label>This week is<select id="s-week"><option value="n">Normal week</option><option value="x">Extra week</option></select></label>
-    <label>Prayer time method<select id="s-method"><option value="dubai">UAE / Dubai (18.2&deg;)</option><option value="uq">Umm al-Qura</option><option value="karachi">Karachi (18&deg;)</option><option value="mwl">Muslim World League</option></select></label>
-    <label>Asr time<select id="s-asr"><option value="hanafi">Hanafi (later)</option><option value="std">Standard (Shafi'i)</option></select></label>
+<section class="panel set" id="pSet" hidden>
+  <div class="sec">
+    <h3>Your programme</h3>
+    <p class="hint">Choose how many make-ups you pray each day. Finish dates are estimates from today.</p>
+    <div class="progs" id="progs" role="radiogroup" aria-label="Programme"></div>
+    <label class="f1">Programme starts on<input id="s-planFrom" type="date"></label>
+    <div class="altOnly" id="altOnly">
+      <label class="f1">Alternating weeks began on<input id="s-start" type="date"></label>
+      <label class="f1">This week is<select id="s-week"><option value="n">Normal week</option><option value="x">Extra week</option></select></label>
+    </div>
+    <select id="s-plan" hidden><option value="v2">v2</option><option value="v1">v1</option><option value="alt">alt</option></select>
   </div>
-  <p class="mut" style="margin:0 0 4px"><b>Location</b> (sets prayer times; prayers not yet due today are greyed out)</p>
-  <p class="mut" id="locNow" style="margin:0"></p>
-  <p class="mut" id="ptNow" style="margin:4px 0 8px"></p>
-  <div class="row2"><button class="btn g" id="locBtn" type="button">Detect my location</button></div>
-  <p class="mut" id="locMsg"></p>
-  <button class="btn" id="save" type="button">Save settings</button>
-  <p class="mut" id="saveMsg"></p>
-  <p class="mut" style="margin-bottom:4px"><b>Backup.</b> Your log is saved only on this phone. Export now and then and save it to iCloud Drive. Import restores it, for example on a new phone.</p>
-  <p class="mut" id="lastBk" style="margin-top:0"></p>
-  <div class="row2">
-    <button class="btn" id="exp" type="button">Export backup</button>
-    <button class="btn g" id="impBtn" type="button">Import backup</button>
-    <input id="imp" type="file" accept=".json,application/json" hidden>
+  <div class="sec">
+    <h3>What you owe</h3>
+    <p class="hint">Your own estimate of missed prayers in total. Done make-ups are subtracted automatically.</p>
+    <div class="owe">
+      <label>Fajr<input id="o-fajr" type="number" inputmode="numeric" min="0"></label>
+      <label>Dhuhr<input id="o-dhuhr" type="number" inputmode="numeric" min="0"></label>
+      <label>Asr<input id="o-asr" type="number" inputmode="numeric" min="0"></label>
+      <label>Maghrib<input id="o-maghrib" type="number" inputmode="numeric" min="0"></label>
+      <label>Isha<input id="o-isha" type="number" inputmode="numeric" min="0"></label>
+      <label>Witr<input id="o-witr" type="number" inputmode="numeric" min="0"></label>
+    </div>
   </div>
-  <p class="mut" id="bkMsg"></p>
-  <button class="btn g" id="csv" type="button">Copy log as CSV</button>
-  <textarea id="csvOut" readonly hidden></textarea>
+  <div class="sec">
+    <h3>Prayer times &amp; day</h3>
+    <p class="hint" id="ptNow"></p>
+    <div class="two">
+      <label>Asr time<select id="s-asr"><option value="hanafi">Hanafi (later)</option><option value="std">Standard (Shafi'i)</option></select></label>
+      <label>New day starts at<input id="s-roll" type="time"></label>
+    </div>
+    <label class="f1">Calculation method<select id="s-method"><option value="dubai">UAE / Dubai (18.2&deg;)</option><option value="uq">Umm al-Qura</option><option value="karachi">Karachi (18&deg;)</option><option value="mwl">Muslim World League</option></select></label>
+    <div class="locRow"><span class="hint" id="locNow" style="margin:0"></span><button class="btn g sm" id="locBtn" type="button">Detect</button></div>
+    <p class="hint" id="locMsg" style="margin:4px 0 0"></p>
+  </div>
+  <div class="saveBar"><button class="btn" id="save" type="button">Save changes</button><span id="saveMsg"></span></div>
+  <div class="sec">
+    <h3>Backup</h3>
+    <p class="hint">Your log is saved only on this phone. Export now and then and save it to iCloud Drive; Import restores it.</p>
+    <p class="hint" id="lastBk" style="margin-top:0"></p>
+    <div class="row2">
+      <button class="btn" id="exp" type="button">Export backup</button>
+      <button class="btn g" id="impBtn" type="button">Import backup</button>
+      <button class="btn g" id="csv" type="button">Copy as CSV</button>
+      <input id="imp" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p class="hint" id="bkMsg"></p>
+    <textarea id="csvOut" readonly hidden></textarea>
+  </div>
 </section>
 <p class="mut" id="st">Saved on this phone.</p>
 <div id="toast" role="status" hidden></div>
+<div id="estDim" hidden></div>
+<section id="est" hidden role="dialog" aria-label="Estimate what you owe">
+  <div class="grab"></div>
+  <div class="ehd"><b>Estimate what you owe</b><button type="button" id="estClose">Close</button></div>
+  <p class="esub">Work out missed prayers from your age and habits.</p>
+  <div class="etabs" role="tablist">
+    <button type="button" data-tab="q" aria-selected="true">Quick</button>
+    <button type="button" data-tab="p" aria-selected="false">Per prayer</button>
+    <button type="button" data-tab="s" aria-selected="false">Life stages</button>
+  </div>
+  <div class="etwo"><label>Your age<input id="eAge" type="number" inputmode="numeric" min="1" max="120"></label><label>Prayer became obligatory at<input id="eFrom" type="number" inputmode="numeric" min="7" max="20"></label></div>
+  <div class="epane" id="paneQ">
+    <div class="elab">Missed overall, all prayers</div>
+    <div class="esl"><span>All</span><input type="range" id="eAll" min="0" max="100" step="1"><output id="eAllV"></output></div>
+    <div class="echips" id="eAllChips"><button type="button" data-v="25">25%</button><button type="button" data-v="40">40%</button><button type="button" data-v="50">50%</button><button type="button" data-v="75">75%</button></div>
+  </div>
+  <div class="epane" id="paneP" hidden>
+    <div class="echips" id="ePChips"><span>Set all:</span><button type="button" data-v="25">25%</button><button type="button" data-v="40">40%</button><button type="button" data-v="50">50%</button><button type="button" data-v="75">75%</button></div>
+    <div id="ePer"></div>
+  </div>
+  <div class="epane" id="paneS" hidden>
+    <div class="estg estgH"><span>From age</span><span>To age</span><span>Missed %</span><span></span></div>
+    <div id="eStages"></div>
+    <button type="button" class="eadd" id="eAdd">+ Add a stage</button>
+    <div class="elab">Fajr missed more than others</div>
+    <div class="esl"><span>Fajr &times;</span><input type="range" id="eFm" min="1" max="3" step="0.1"><output id="eFmV"></output></div>
+  </div>
+  <div class="eres" id="eRes"></div>
+  <div class="emode" role="radiogroup">
+    <button type="button" data-mode="replace" aria-checked="true">Replace totals<small>use this estimate</small></button>
+    <button type="button" data-mode="add" aria-checked="false">Add to totals<small>extra missed found</small></button>
+  </div>
+  <button type="button" class="eapply" id="eApply">Apply estimate</button>
+  <p class="enote">Make-ups you've already logged stay counted.</p>
+</section>
+
 <style>
 #tas{position:fixed;inset:0;z-index:20;background:#4667a8;color:#fff;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #tas[hidden]{display:none}
@@ -489,6 +637,8 @@ function render(){
   $('pastBar').hidden=isT;$('pastTxt').textContent='Editing '+nice(ds);
   const planned=p.reduce((n,tm)=>n+tm.slots.length,0),tdone=d?dayDone(d):0,ac=adaCount(d);
   $('left').textContent=fmt(R);
+  let RK0=0;for(const t of T)if(t!=='witr')RK0+=Math.max(0,a.owed[t]-a.done[t])*RK[t];
+  $('rakLeft').innerHTML='<b>'+fmt(RK0)+'</b><small>rak\u2019ahs left</small>';
   $('sumTxt').textContent=tdone+'/'+planned+' make-ups \u00b7 '+ac.p+'/6 prayed';
   $('pbar').style.width=(O?Math.min(100,D/O*100):0).toFixed(2)+'%';
   $('witrLeft').textContent=(ac.m?ac.m+' missed \u00b7 ':'')+'Witr left '+fmt(Math.max(0,a.owed.witr-a.done.witr));
@@ -497,7 +647,7 @@ function render(){
   const PJ=project(T0,leftBy);let last=T0;for(const t of T)if(PJ[t]&&PJ[t]>last)last=PJ[t];
   const my=x=>{const[yy,mm]=x.split('-');return mm+'/'+yy.slice(2)};
   const AB={fajr:'F',dhuhr:'D',asr:'A',maghrib:'M',isha:'I',witr:'W'};
-  $('ends').innerHTML=RA?T.map(t=>'<span><b>'+AB[t]+'</b>'+(leftBy[t]?my(PJ[t]||T0):'\u2713')+'</span>').join('')+'<span><b>All</b>'+my(last)+'</span>':'<span>All make-ups complete</span>';
+  $('ends').innerHTML=RA?'<div class="eh">Cleared by \u00b7 all <b>'+my(last)+'</b></div><div class="eg">'+T.map(t=>'<span><b>'+AB[t]+'</b>'+(leftBy[t]?my(PJ[t]||T0):'\u2713')+'</span>').join('')+'</div>':'<div class="eh">All make-ups complete</div>';
   let fin='';
   const since=diff(S.main.start,T0)+1;
   if(since>=14&&RA){
@@ -553,8 +703,28 @@ function fillSettings(){
   $('s-method').value=METHODS[S.main.method]?S.main.method:'dubai';
   $('s-asr').value=S.main.asr==='std'?'std':'hanafi';
   const nx=S.main.next||{};$('s-plan').value=PLANS[nx.style]?nx.style:'alt';$('s-planFrom').value=nx.from||'';
+  progCards();
   locInfo();
 }
+const PROG_INFO={
+  v2:{t:'Version 2',d:'Fajr: 3 Fajr make-ups \u00b7 Dhuhr\u2013Isha: own + 2 Fajr',n:'15 a day \u00b7 ~37 rak\u2019ahs'},
+  v1:{t:'Version 1',d:'Fajr: 3 Fajr make-ups \u00b7 Dhuhr\u2013Isha: own + 1 Fajr',n:'11 a day \u00b7 ~29 rak\u2019ahs'},
+  alt:{t:'Alternating weeks',d:'Normal week: own + 1 Fajr \u00b7 extra week adds 1 of each',n:'10 / 15 a day \u00b7 ~27 / 45 rak\u2019ahs'}
+};
+function progFinish(style){
+  const keep=S.main.next,T0=today(),a=agg(null),left={};
+  for(const t of T)left[t]=Math.max(0,a.owed[t]-a.done[t]);
+  S.main.next={style,from:T0};
+  let last=T0;try{const PJ=project(T0,left);for(const t of T)if(PJ[t]&&PJ[t]>last)last=PJ[t]}finally{S.main.next=keep}
+  return niceY(last);
+}
+function progCards(){
+  const cur=$('s-plan').value;
+  $('progs').innerHTML=['v2','v1','alt'].map(k=>{const i=PROG_INFO[k];return '<button type="button" class="prog" role="radio" aria-checked="'+(k===cur)+'" data-prog="'+k+'"><span class="pt"><b>'+i.t+'</b><em>all done ~'+progFinish(k)+'</em></span><span class="pd">'+i.d+'</span><span class="pn">'+i.n+'</span></button>'}).join('');
+  $('altOnly').hidden=cur!=='alt';
+}
+$('progs').addEventListener('click',e=>{const b=e.target.closest('button[data-prog]');if(!b)return;$('s-plan').value=b.dataset.prog;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test($('s-planFrom').value))$('s-planFrom').value=today();progCards();$('saveMsg').textContent='Not saved yet';});
 $('locBtn').addEventListener('click',()=>detectLoc(true));
 $('save').addEventListener('click',()=>{
   const owed={};
@@ -566,7 +736,7 @@ $('save').addEventListener('click',()=>{
   S.main.parity=$('s-week').value==='x'?cur:1-cur;
   S.main.method=$('s-method').value;S.main.asr=$('s-asr').value;S.main.next={style:$('s-plan').value,from:/^\d{4}-\d{2}-\d{2}$/.test($('s-planFrom').value)?$('s-planFrom').value:'2027-01-04'};
   queue('main',S.main);render();fillSettings();
-  $('saveMsg').textContent='Settings saved.';
+  $('saveMsg').textContent='\u2713 Saved';
 });
 $('csv').addEventListener('click',async()=>{
   const lines=['date,week,'+T.map(t=>'qada_'+t).join(',')+','+T.map(t=>'today_'+t).join(',')];
@@ -671,6 +841,62 @@ async function tasOpen(){$('tas').hidden=false;document.body.style.overflow='hid
 function tasClose(){$('tas').hidden=true;document.body.style.overflow='';try{tasLock&&tasLock.release()}catch(e){}tasLock=null}
 $('tclose').addEventListener('click',tasClose);
 document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&!$('tas').hidden){try{if(navigator.wakeLock)tasLock=await navigator.wakeLock.request('screen')}catch(e){}}});
+// ---- estimate sheet ----
+const EST_T=['fajr','dhuhr','asr','maghrib','isha','witr'];
+let ES=null;
+function estDefaults(){
+  const e=S.main.est&&typeof S.main.est==='object'?S.main.est:{};
+  const age=Number(e.age)||50,from=Number(e.from)||13,days=Math.max(0,Math.round((age-from)*365.25));
+  const per={};for(const t of EST_T){per[t]=e.per&&isFinite(e.per[t])?Number(e.per[t]):(days?Math.min(100,Math.round(Number(S.main.owed[t])/days*100)):40)}
+  return{tab:e.tab||'q',age,from,all:isFinite(e.all)?Number(e.all):40,per,stages:Array.isArray(e.stages)&&e.stages.length?e.stages.map(x=>({a:Number(x.a),b:Number(x.b),p:Number(x.p)})):[{a:from,b:Math.min(age,20),p:70},{a:Math.min(age,20),b:Math.min(age,35),p:40},{a:Math.min(age,35),b:age,p:15}],fm:isFinite(e.fm)?Number(e.fm):1,mode:'replace'};
+}
+function estCalc(){
+  const days=Math.max(0,Math.round((ES.age-ES.from)*365.25)),out={};let note='';
+  if(ES.tab==='q'){for(const t of EST_T)out[t]=Math.round(days*ES.all/100);note=fmt(ES.age-ES.from)+' years \u00b7 '+fmt(days)+' days'}
+  else if(ES.tab==='p'){for(const t of EST_T)out[t]=Math.round(days*ES.per[t]/100);note=fmt(days)+' days'}
+  else{let sd=0,w=0;for(const s of ES.stages){const y=Math.max(0,Math.min(s.b,ES.age)-Math.max(s.a,ES.from));const d=y*365.25;sd+=d*Math.max(0,Math.min(100,s.p))/100;w+=d}
+    const base=days?sd/days:0;for(const t of EST_T)out[t]=Math.round(days*Math.min(1,base*(t==='fajr'?ES.fm:1)));note='Average across stages '+(base*100).toFixed(1)+'%'}
+  return{days,out,note};
+}
+function estRender(){
+  for(const b of document.querySelectorAll('.etabs button'))b.setAttribute('aria-selected',b.dataset.tab===ES.tab);
+  $('paneQ').hidden=ES.tab!=='q';$('paneP').hidden=ES.tab!=='p';$('paneS').hidden=ES.tab!=='s';
+  $('eAll').value=ES.all;$('eAllV').textContent=ES.all+'%';
+  for(const b of $('eAllChips').querySelectorAll('button'))b.classList.toggle('on',+b.dataset.v===ES.all);
+  $('eFm').value=ES.fm;$('eFmV').textContent=Number(ES.fm).toFixed(1)+'\u00d7';
+  for(const b of document.querySelectorAll('.emode button'))b.setAttribute('aria-checked',b.dataset.mode===ES.mode);
+  estResults();
+}
+function estPerHTML(){$('ePer').innerHTML=EST_T.map(t=>'<div class="esl"><span>'+N[t]+'</span><input type="range" min="0" max="100" step="1" data-per="'+t+'" value="'+ES.per[t]+'"><output data-pv="'+t+'">'+ES.per[t]+'%</output></div>').join('')}
+function estStagesHTML(){$('eStages').innerHTML=ES.stages.map((s,i)=>'<div class="estg"><input type="number" inputmode="numeric" data-si="'+i+'" data-sk="a" value="'+s.a+'" aria-label="From age"><input type="number" inputmode="numeric" data-si="'+i+'" data-sk="b" value="'+s.b+'" aria-label="To age"><input type="number" inputmode="numeric" data-si="'+i+'" data-sk="p" value="'+s.p+'" aria-label="Missed percent"><button type="button" class="rm" data-rm="'+i+'" aria-label="Remove stage">\u2715</button></div>').join('')}
+function estResults(){
+  const r=estCalc();let tot=0;
+  const rows=EST_T.map(t=>{tot+=r.out[t];const pc=r.days?(r.out[t]/r.days*100):0;return '<div class="rr"><span>'+N[t]+'</span><span>'+(Math.round(pc*10)/10)+'%</span><b>'+(ES.mode==='add'?'+':'')+fmt(r.out[t])+'</b></div>'}).join('');
+  $('eRes').innerHTML='<div class="t"><span>'+r.note+'</span><span>'+(ES.mode==='add'?'Will add':'Owed')+'</span></div>'+rows+'<div class="tot"><span>Total</span><span>'+(ES.mode==='add'?'+':'')+fmt(tot)+'</span></div>';
+}
+function estOpen(){ES=estDefaults();$('eAge').value=ES.age;$('eFrom').value=ES.from;estPerHTML();estStagesHTML();estRender();$('estDim').hidden=false;$('est').hidden=false;document.body.style.overflow='hidden'}
+function estClose(){$('estDim').hidden=true;$('est').hidden=true;document.body.style.overflow=''}
+$('gearBtn').addEventListener('click',estOpen);$('estClose').addEventListener('click',estClose);$('estDim').addEventListener('click',estClose);
+document.querySelector('.etabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b){ES.tab=b.dataset.tab;estRender()}});
+$('eAge').addEventListener('input',()=>{const v=Number($('eAge').value);if(v>0&&v<130){ES.age=v;estResults()}});
+$('eFrom').addEventListener('input',()=>{const v=Number($('eFrom').value);if(v>0&&v<30){ES.from=v;estResults()}});
+$('eAll').addEventListener('input',()=>{ES.all=+$('eAll').value;$('eAllV').textContent=ES.all+'%';for(const b of $('eAllChips').querySelectorAll('button'))b.classList.toggle('on',+b.dataset.v===ES.all);estResults()});
+$('eAllChips').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b){ES.all=+b.dataset.v;estRender()}});
+$('ePChips').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b){for(const t of EST_T)ES.per[t]=+b.dataset.v;estPerHTML();estResults()}});
+$('ePer').addEventListener('input',e=>{const i=e.target.closest('input[data-per]');if(!i)return;ES.per[i.dataset.per]=+i.value;document.querySelector('output[data-pv="'+i.dataset.per+'"]').textContent=i.value+'%';estResults()});
+$('eStages').addEventListener('input',e=>{const i=e.target.closest('input[data-si]');if(!i)return;const v=Number(i.value);if(isFinite(v)){ES.stages[+i.dataset.si][i.dataset.sk]=v;estResults()}});
+$('eStages').addEventListener('click',e=>{const b=e.target.closest('button[data-rm]');if(!b)return;ES.stages.splice(+b.dataset.rm,1);estStagesHTML();estResults()});
+$('eAdd').addEventListener('click',()=>{const last=ES.stages[ES.stages.length-1];const a=last?last.b:ES.from;ES.stages.push({a,b:ES.age,p:20});estStagesHTML();estResults()});
+$('eFm').addEventListener('input',()=>{ES.fm=+$('eFm').value;$('eFmV').textContent=ES.fm.toFixed(1)+'\u00d7';estResults()});
+document.querySelector('.emode').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(b){ES.mode=b.dataset.mode;estRender()}});
+$('eApply').addEventListener('click',()=>{
+  const r=estCalc();let tot=0;for(const t of EST_T)tot+=r.out[t];
+  const msg=ES.mode==='add'?'Add '+fmt(tot)+' prayers to what you owe?':'Replace what you owe with this estimate ('+fmt(tot)+' prayers in total)?';
+  if(!confirm(msg))return;
+  const owed={...S.main.owed};for(const t of EST_T)owed[t]=ES.mode==='add'?(Number(owed[t])||0)+r.out[t]:r.out[t];
+  S.main.owed=owed;S.main.est={tab:ES.tab,age:ES.age,from:ES.from,all:ES.all,per:ES.per,stages:ES.stages,fm:ES.fm};
+  queue();render();fillSettings();estClose();toast(ES.mode==='add'?'Added '+fmt(tot)+' to what you owe':'Estimate applied: '+fmt(tot)+' owed in total');
+});
 function boot(){
   try{const c=localStorage.getItem(LK);if(c)S=load(JSON.parse(c))}catch(e){}
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
