@@ -244,7 +244,7 @@ button:disabled{cursor:default}
 .legend b{color:var(--ink)}
 </style>
 <div class="list" id="today"></div>
-<div class="legend"><span>&#9675; prayed &middot; &#10005; missed &middot; letters = make-ups, tap to tick</span></div>
+<button type="button" class="dl" id="dlRow" aria-pressed="false"><span class="dlC" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span class="dlT"><b>Dal&#257;&#8217;il al-Khayr&#257;t <em id="dlDay"></em></b><small id="dlPart"></small></span><span class="dlS" id="dlState"></span></button>
 
 <style>
 .ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -433,6 +433,26 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;margin
 .eg span,.eg b{font-size:clamp(9px,6.4cqw,12.5px)!important}
 .eh,.eh b{font-size:clamp(9px,6.1cqw,12px)!important}
 .estOpen2{display:flex;align-items:center;gap:8px;width:100%;justify-content:center;margin:2px 0 10px;padding:11px;border-radius:12px;border:1.5px solid #4667a8;background:#eef2fa;color:#2f4f8f;font-weight:800;font-size:15px}.estOpen2 svg{width:19px;height:19px;fill:none;stroke:#4667a8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dl{display:flex;align-items:center;gap:10px;width:100%;margin:7px 0 0;padding:7px 12px;border-radius:14px;background:#fff8e6;border:1.5px solid #ecd9a3;text-align:start;color:var(--ink);font:inherit}
+.dlC{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #c9930a;display:grid;place-items:center;background:#fff}
+.dlC svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.dlT{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.dlT b{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlT b em{font-style:normal;color:#8a6a10;font-weight:700;font-size:13px}
+.dlT small{font-size:12.5px;color:var(--mut);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlS{flex:none;font-size:12px;font-weight:800;color:#8a6a10}
+.dl.on{background:#eef8f1;border-color:#bfe3cb}
+.dl.on .dlC{background:var(--green);border-color:var(--green)}
+.dl.on .dlC svg{opacity:1}
+.dl.on .dlS{color:var(--green)}
+@media (max-height:760px){.dl{padding:4px 10px!important;margin-top:5px!important}.dlC{width:25px!important;height:25px!important}.r{min-height:46px!important}}
+.dl{background:#d6eedd!important;border-color:#8fcaa2!important}
+.dlC{border-color:#2e9e5b!important}
+.dlT b em{color:#1f7a45!important}
+.dl.on{background:#2e9e5b!important;border-color:#2e9e5b!important}
+.dl.on .dlT b,.dl.on .dlT small,.dl.on .dlT b em,.dl.on .dlS{color:#fff!important}
+.dl.on .dlC{background:#fff!important;border-color:#fff!important}
+.dl.on .dlC svg{stroke:#2e9e5b!important}
 </style>
 <section id="tas" hidden aria-label="Tasbeeh counter">
   <div class="tt"><b>Tasbeeh</b><span id="ttoday" style="font-size:14px;opacity:.9"></span><button type="button" id="tclose">Done</button></div>
@@ -635,6 +655,7 @@ function project(T0,left){
   return fin;
 }
 function render(){
+  try{dlRender()}catch(e){}
   const T0=today(),ds=vd(),isT=ds===T0,p=plan(ds),a=agg(null),d=day(ds,false);
   let O=0,D=0,R=0,RA=0;
   for(const t of T){const l=Math.max(0,a.owed[t]-a.done[t]);RA+=l;if(t==='witr')continue;O+=a.owed[t];D+=Math.min(a.done[t],a.owed[t]);R+=l}
@@ -786,6 +807,7 @@ function load(o){
   if(!n.main.owed40){for(const t of ['dhuhr','asr','maghrib','isha','witr'])if(Number(n.main.owed[t])===4727)n.main.owed[t]=5402;n.main.owed40=1}
   if(o&&o.months)for(const[k,v]of Object.entries(o.months))if(/^m\d{4}-\d{2}$/.test(k)&&v&&typeof v==='object')n.months[k]={k,days:v.days||{}};
   if(o&&o.tas&&typeof o.tas==='object')n.tas={cur:Number(o.tas.cur)||0,target:Number(o.tas.target)>0?Number(o.tas.target):33,days:o.tas.days&&typeof o.tas.days==='object'?o.tas.days:{}};
+  if(o&&o.dl&&typeof o.dl==='object'&&o.dl.days&&typeof o.dl.days==='object')n.dl={days:o.dl.days};
   return n;
 }
 function bkInfo(){
@@ -907,6 +929,15 @@ $('eApply').addEventListener('click',()=>{
   S.main.owed=owed;S.main.est={tab:ES.tab,age:ES.age,from:ES.from,all:ES.all,per:ES.per,stages:ES.stages,fm:ES.fm};
   queue();render();fillSettings();estClose();toast(ES.mode==='add'?'Added '+fmt(tot)+' to what you owe':'Estimate applied: '+fmt(tot)+' owed in total');
 });
+/* Dala'il al-Khayrat reminder: week restarts on Friday (Hizb 8 + opening + Hizb 1) */
+const DL_PART={5:'Hizb 8 \u00b7 Opening & du\u2019a of intention \u00b7 Hizb 1',6:'Hizb 2',0:'Hizb 3',1:'Hizb 4',2:'Hizb 5',3:'Hizb 6',4:'Hizb 7'};
+const DL_DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function dlState(){if(!S.dl||typeof S.dl!=='object')S.dl={days:{}};S.dl.days=S.dl.days||{};return S.dl}
+function dlRender(){const ds=vd(),wd=new Date(ds+'T12:00:00').getDay(),on=!!dlState().days[ds];
+  $('dlDay').textContent='\u00b7 '+DL_DAY[wd];$('dlPart').textContent=DL_PART[wd];
+  $('dlRow').classList.toggle('on',on);$('dlRow').setAttribute('aria-pressed',on);$('dlState').textContent=on?'Read \u2713':''}
+$('dlRow').addEventListener('click',()=>{const D=dlState(),ds=vd();if(D.days[ds])delete D.days[ds];else D.days[ds]=1;
+  const k=Object.keys(D.days).sort();while(k.length>14)delete D.days[k.shift()];queue();dlRender()});
 function boot(){
   try{const c=localStorage.getItem(LK);if(c)S=load(JSON.parse(c))}catch(e){}
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
@@ -916,6 +947,7 @@ function boot(){
 boot();
 
 }
+
 </script>
 </body>
 </html>
